@@ -81,20 +81,20 @@ const note = (slide, text) => slide.addNotes(text);
 
 // Big stat card: value, unit line, description.
 function statCard(slide, { x, y, w, h = 1.95, value, label, sub, color = H.accent1, fill = H.lt2 }) {
-  slide.addShape("ROUNDED_RECTANGLE", {
+  slide.addShape("roundRect", {
     x, y, w, h, fill: { color: fill }, line: { type: "none" }, rectRadius: 0.08,
   });
   slide.addText(value, {
     x: x + 0.22, y: y + 0.16, w: w - 0.44, h: 0.78, fontSize: 36, bold: true,
-    color, margin: 0, isTextBox: true, fontFace: "Arial",
+    color, margin: 0, isTextBox: true, valign: "top", fontFace: "Arial",
   });
   slide.addText(label, {
     x: x + 0.22, y: y + 0.88, w: w - 0.44, h: 0.32, fontSize: 13, bold: true,
-    color: H.dk1, margin: 0, isTextBox: true,
+    color: H.dk1, margin: 0, isTextBox: true, valign: "top",
   });
   slide.addText(sub, {
     x: x + 0.22, y: y + 1.2, w: w - 0.44, h: h - 1.32, fontSize: 11.5,
-    color: H.accent5, margin: 0, isTextBox: true,
+    color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
 }
 
@@ -103,18 +103,18 @@ pres.addSection({ title: "Opening" });
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
   s.addText("MSc project · semester 1 of 2", {
-    x: 0.9, y: 1.5, w: 8, h: 0.4, fontSize: 15, color: H.accent6, margin: 0, isTextBox: true,
+    x: 0.9, y: 1.5, w: 8, h: 0.4, fontSize: 15, color: H.accent6, margin: 0, isTextBox: true, valign: "top",
   });
-  s.addText("Forecasting GB grid carbon intensity, 48 hours ahead", {
-    x: 0.9, y: 2.0, w: 11.4, h: 1.9, fontSize: 44, bold: true, color: H.lt1, margin: 0, isTextBox: true,
+  s.addText("Forecasting GB grid carbon intensity,\n48 hours ahead", {
+    x: 0.9, y: 2.0, w: 11.4, h: 1.9, fontSize: 44, bold: true, color: H.lt1, margin: 0, isTextBox: true, valign: "top",
   });
   s.addText(
     "A probabilistic forecaster built from open data, benchmarked against the grid operator at matched issue times, and running live, unattended.",
-    { x: 0.9, y: 4.05, w: 10.6, h: 0.9, fontSize: 18, color: "DCE8E2", margin: 0, isTextBox: true }
+    { x: 0.9, y: 4.05, w: 10.6, h: 0.9, fontSize: 18, color: "DCE8E2", margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
     "[Author name] · [Programme], [University] · [Month 2026]      gb-carbon-forecast-go.streamlit.app",
-    { x: 0.9, y: 6.6, w: 11.5, h: 0.4, fontSize: 13, color: "AFC8BC", margin: 0, isTextBox: true }
+    { x: 0.9, y: 6.6, w: 11.5, h: 0.4, fontSize: 13, color: "AFC8BC", margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,
     "Good morning. My project asks one question: can open data alone forecast the carbon intensity of the British grid two days out, well enough to act on, and can I prove that honestly? (10 seconds)");
@@ -148,11 +148,11 @@ pres.addSection({ title: "Why it matters" });
       { text: "The forecast's measurable value is against unscheduled charging, and the same arithmetic repeats for heat storage, deferrable compute and battery dispatch. ", options: {} },
       { text: "These decisions are committed 4–36 hours ahead, against a deadline, so the forecast must say how sure it is.", options: { bold: true } },
     ],
-    { x: 0.6, y: 4.35, w: 12.1, h: 1.0, fontSize: 16, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.6, y: 4.35, w: 12.1, h: 1.0, fontSize: 16, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
     "2025 published actuals, NESO Carbon Intensity API (CC BY 4.0) · replay: results/exploratory/decision_replay.json (simulation)",
-    { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true }
+    { x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,
     "The grid's carbon intensity more than doubles within a typical day. In hindsight, moving one overnight charge from the worst window to the best is worth about one point seven kilograms, but that is a ceiling nobody can collect. When I replay the decision as a driver would face it, the forecast saves about eight hundred and fifty grams a night against charging on plug-in, and a fixed midnight timer already does about as well. These choices are made hours ahead against a deadline, so the forecast has to state its own uncertainty. (25 seconds)");
@@ -164,12 +164,12 @@ pres.addSection({ title: "Question and contributions" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Question and contributions" });
   s.addText("Research question", { placeholder: "kicker" });
   s.addText("One question, three contributions", { placeholder: "title" });
-  s.addShape("ROUNDED_RECTANGLE", {
+  s.addShape("roundRect", {
     x: 0.6, y: 1.95, w: 12.1, h: 1.35, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08,
   });
   s.addText(
     "Can a lightweight model built only on open data produce calibrated 48-hour forecasts of GB carbon intensity that are competitive with the grid operator at longer horizons?",
-    { x: 0.95, y: 2.12, w: 11.4, h: 1.0, fontSize: 18, italic: true, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.95, y: 2.12, w: 11.4, h: 1.0, fontSize: 18, italic: true, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   const cards = [
     ["1 · The forecaster", "p10, p50 and p90 for 96 half-hour windows, from free public data, with the issue-time rules enforced in code"],
@@ -178,8 +178,8 @@ pres.addSection({ title: "Question and contributions" });
   ];
   cards.forEach(([h, b], i) => {
     const x = 0.6 + i * 4.09;
-    s.addText(h, { x, y: 3.75, w: 3.85, h: 0.4, fontSize: 17, bold: true, color: H.accent1, margin: 0, isTextBox: true });
-    s.addText(b, { x, y: 4.2, w: 3.85, h: 1.6, fontSize: 14, color: H.dk1, margin: 0, isTextBox: true });
+    s.addText(h, { x, y: 3.75, w: 3.85, h: 0.4, fontSize: 17, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x, y: 4.2, w: 3.85, h: 1.6, fontSize: 14, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   note(s,
     "Formally: can open data alone be competitive with the operator at the horizons that matter for planning? Three contributions come out of it: the forecaster itself, a measured answer on whether archived weather forecasts help, and a benchmark that is honest about lead time and about its own uncertainty. (15 seconds)");
@@ -199,16 +199,16 @@ pres.addSection({ title: "Data" });
   ];
   cards.forEach(([h, b], i) => {
     const x = 0.6 + i * 3.07;
-    s.addShape("ROUNDED_RECTANGLE", { x, y: 1.95, w: 2.87, h: 2.6, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
-    s.addText(h, { x: x + 0.2, y: 2.15, w: 2.47, h: 0.4, fontSize: 16, bold: true, color: H.accent1, margin: 0, isTextBox: true });
-    s.addText(b, { x: x + 0.2, y: 2.6, w: 2.47, h: 1.8, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true });
+    s.addShape("roundRect", { x, y: 1.95, w: 2.87, h: 2.6, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
+    s.addText(h, { x: x + 0.2, y: 2.15, w: 2.47, h: 0.4, fontSize: 16, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x: x + 0.2, y: 2.6, w: 2.47, h: 1.8, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText(
     "Every raw pull lands in a manifest with its URL, pull time, row count, SHA-256 hash and coverage dates, so each number in the report traces back to a recorded file. All sources are free and attributed; the whole project runs on a budget of zero.",
-    { x: 0.6, y: 4.95, w: 12.1, h: 0.95, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.6, y: 4.95, w: 12.1, h: 0.95, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText("NESO CC BY 4.0 · Open-Meteo CC BY 4.0 · community archive MIT (Nick Powell)", {
-    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true,
+    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "Everything is public. The operator's API for history, archived weather forecast runs whose lead times are real, a community archive of the operator's own forward curves, and my own logger. Every pull is manifested with a hash, so every number can be traced back to a recorded file. (13 seconds)");
@@ -229,22 +229,22 @@ pres.addSection({ title: "Method" });
   ];
   stages.forEach(([h, b], i) => {
     const x = 0.6 + i * 2.47;
-    s.addShape("OVAL", { x, y: 2.0, w: 0.52, h: 0.52, fill: { color: H.accent1 }, line: { type: "none" } });
-    s.addText(String(i + 1), { x, y: 2.0, w: 0.52, h: 0.52, align: "center", fontSize: 18, bold: true, color: H.lt1, margin: 0, isTextBox: true });
-    if (i < 4) s.addShape("LINE", { x: x + 0.62, y: 2.26, w: 1.75, h: 0, line: { color: H.accent6, width: 1.5 } });
-    s.addText(h, { x, y: 2.7, w: 2.3, h: 0.4, fontSize: 16, bold: true, color: H.dk1, margin: 0, isTextBox: true });
-    s.addText(b, { x, y: 3.12, w: 2.25, h: 1.5, fontSize: 12.5, color: H.accent5, margin: 0, isTextBox: true });
+    s.addShape("ellipse", { x, y: 2.0, w: 0.52, h: 0.52, fill: { color: H.accent1 }, line: { type: "none" } });
+    s.addText(String(i + 1), { x, y: 2.0, w: 0.52, h: 0.52, align: "center", valign: "middle", fontSize: 18, bold: true, color: H.lt1, margin: 0, isTextBox: true });
+    if (i < 4) s.addShape("line", { x: x + 0.62, y: 2.26, w: 1.75, h: 0, line: { color: H.accent6, width: 1.5 } });
+    s.addText(h, { x, y: 2.7, w: 2.3, h: 0.4, fontSize: 16, bold: true, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x, y: 3.12, w: 2.25, h: 1.5, fontSize: 12.5, color: H.accent5, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText(
     "Leakage is treated as a property of the code: availability rules live in the feature builder, and unit tests feed it poisoned futures to prove nothing leaks.",
-    { x: 0.6, y: 4.9, w: 7.6, h: 1.1, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.6, y: 4.9, w: 7.6, h: 1.1, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
     "Pinned dependencies, fixed seeds, one command rebuilds the report. The sealed artifacts never change.",
-    { x: 8.5, y: 4.9, w: 4.2, h: 1.1, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 8.5, y: 4.9, w: 4.2, h: 1.1, fontSize: 15, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText("uv lockfile · fixed seeds · make report regenerates every number", {
-    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true,
+    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "The build has five stages. Manifested pulls. One feature frame per issue time, ninety-six horizons stacked, availability enforced in the builder. LightGBM quantile heads in two tracks. Calibration by trailing conformal offsets computed from matured errors. Then one sealed evaluation, a refit deploys, and the nightly job serves the JSON, recalibrated from its own scored history the same way the evaluation was. (20 seconds)");
@@ -255,19 +255,19 @@ pres.addSection({ title: "Method" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Method" });
   s.addText("Models and calibration", { placeholder: "kicker" });
   s.addText("Two tracks isolate the weather question", { placeholder: "title" });
-  s.addShape("ROUNDED_RECTANGLE", { x: 0.6, y: 1.95, w: 5.95, h: 2.2, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
-  s.addText("Track A · lags and calendar", { x: 0.85, y: 2.15, w: 5.4, h: 0.4, fontSize: 17, bold: true, color: H.dk1, margin: 0, isTextBox: true });
+  s.addShape("roundRect", { x: 0.6, y: 1.95, w: 5.95, h: 2.2, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
+  s.addText("Track A · lags and calendar", { x: 0.85, y: 2.15, w: 5.4, h: 0.4, fontSize: 17, bold: true, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   s.addText("recent intensity lags, rolling means, calendar and holidays, trained on seven years of history", {
-    x: 0.85, y: 2.6, w: 5.4, h: 0.75, fontSize: 13.5, color: H.accent5, margin: 0, isTextBox: true,
+    x: 0.85, y: 2.6, w: 5.4, h: 0.75, fontSize: 13.5, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
-  s.addText("sealed MAE 37.0 gCO₂/kWh", { x: 0.85, y: 3.5, w: 5.4, h: 0.45, fontSize: 18, bold: true, color: H.accent5, margin: 0, isTextBox: true });
-  s.addShape("ROUNDED_RECTANGLE", { x: 6.75, y: 1.95, w: 5.95, h: 2.2, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
-  s.addText("Track B · adds archived weather", { x: 7.0, y: 2.15, w: 5.4, h: 0.4, fontSize: 17, bold: true, color: H.accent1, margin: 0, isTextBox: true });
+  s.addText("sealed MAE 37.0 gCO₂/kWh", { x: 0.85, y: 3.5, w: 5.4, h: 0.45, fontSize: 18, bold: true, color: H.accent5, margin: 0, isTextBox: true, valign: "top" });
+  s.addShape("roundRect", { x: 6.75, y: 1.95, w: 5.95, h: 2.2, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
+  s.addText("Track B · adds archived weather", { x: 7.0, y: 2.15, w: 5.4, h: 0.4, fontSize: 17, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
   s.addText("the same frame plus previous-day wind, temperature and radiation per lead, trained on the clean nine-month window", {
-    x: 7.0, y: 2.6, w: 5.4, h: 0.75, fontSize: 13.5, color: H.accent5, margin: 0, isTextBox: true,
+    x: 7.0, y: 2.6, w: 5.4, h: 0.75, fontSize: 13.5, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
-  s.addText("sealed MAE 28.1 gCO₂/kWh", { x: 7.0, y: 3.5, w: 5.4, h: 0.45, fontSize: 18, bold: true, color: H.accent1, margin: 0, isTextBox: true });
-  s.addText("Getting the 80% band to mean 80%", { x: 0.6, y: 4.5, w: 12.1, h: 0.45, fontSize: 18, bold: true, color: H.dk1, margin: 0, isTextBox: true });
+  s.addText("sealed MAE 28.1 gCO₂/kWh", { x: 7.0, y: 3.5, w: 5.4, h: 0.45, fontSize: 18, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
+  s.addText("Getting the 80% band to mean 80%", { x: 0.6, y: 4.5, w: 12.1, h: 0.45, fontSize: 18, bold: true, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   const steps = [
     ["Raw quantile heads", "covered only 50% on validation"],
     ["Static conformal", "decayed when the regime shifted"],
@@ -275,11 +275,11 @@ pres.addSection({ title: "Method" });
   ];
   steps.forEach(([h, b], i) => {
     const x = 0.6 + i * 4.09;
-    s.addText(h, { x, y: 5.1, w: 3.85, h: 0.35, fontSize: 14.5, bold: true, color: i === 2 ? H.accent2 : H.accent5, margin: 0, isTextBox: true });
-    s.addText(b, { x, y: 5.48, w: 3.85, h: 0.95, fontSize: 13, color: H.dk1, margin: 0, isTextBox: true });
+    s.addText(h, { x, y: 5.1, w: 3.85, h: 0.35, fontSize: 14.5, bold: true, color: i === 2 ? H.accent2 : H.accent5, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x, y: 5.48, w: 3.85, h: 0.95, fontSize: 13, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText("non-crossing enforced by clipping the interval heads to the median", {
-    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true,
+    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "Two tracks isolate the weather question: the same lag and calendar frame, with and without archived weather. Calibration was the hardest part. Raw heads covered fifty percent. Static corrections decayed when the regime shifted. What held was recalibrating each day from the trailing month of matured errors: eighty point two percent across the sealed year. The deployed job now recalibrates the same way from its own scored forecasts. (20 seconds)");
@@ -291,17 +291,17 @@ pres.addSection({ title: "Evaluation design" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evaluation design" });
   s.addText("Design", { placeholder: "kicker" });
   s.addText("Scoring it honestly took three rules", { placeholder: "title" });
-  s.addShape("ROUNDED_RECTANGLE", { x: 0.6, y: 1.95, w: 5.5, h: 4.3, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
-  s.addText("The trap in the obvious benchmark", { x: 0.85, y: 2.15, w: 5.0, h: 0.4, fontSize: 16, bold: true, color: H.accent2, margin: 0, isTextBox: true });
+  s.addShape("roundRect", { x: 0.6, y: 1.95, w: 5.5, h: 4.3, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
+  s.addText("The trap in the obvious benchmark", { x: 0.85, y: 2.15, w: 5.0, h: 0.4, fontSize: 16, bold: true, color: H.accent2, margin: 0, isTextBox: true, valign: "top" });
   s.addText(
     "NESO's stored forecast is revised until shortly before delivery, so the archive is near-final: an answer key more than a 48-hour forecast. Scoring against it rewards hindsight.",
-    { x: 0.85, y: 2.6, w: 5.0, h: 1.3, fontSize: 13.5, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.85, y: 2.6, w: 5.0, h: 1.3, fontSize: 13.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   const stages = ["issued 48 h out", "revised, and revised…", "delivery: stored ≈ final"];
   stages.forEach((t, i) => {
-    s.addShape("ROUNDED_RECTANGLE", { x: 0.85 + i * 1.72, y: 4.3, w: 1.56, h: 0.95, fill: { color: i === 2 ? H.accent2 : "E4E3DC" }, line: { type: "none" }, rectRadius: 0.06 });
+    s.addShape("roundRect", { x: 0.85 + i * 1.72, y: 4.3, w: 1.56, h: 0.95, fill: { color: i === 2 ? H.accent2 : "E4E3DC" }, line: { type: "none" }, rectRadius: 0.06 });
     s.addText(t, { x: 0.9 + i * 1.72, y: 4.33, w: 1.48, h: 0.9, fontSize: 10.5, color: i === 2 ? H.lt1 : H.dk1, margin: 0, isTextBox: true, align: "center", valign: "middle" });
-    if (i < 2) s.addText("→", { x: 2.33 + i * 1.72, y: 4.55, w: 0.3, h: 0.4, fontSize: 14, color: H.accent5, margin: 0, isTextBox: true });
+    if (i < 2) s.addText("→", { x: 2.33 + i * 1.72, y: 4.55, w: 0.3, h: 0.4, fontSize: 14, color: H.accent5, margin: 0, isTextBox: true, valign: "top" });
   });
   const rules = [
     ["1 · Issue-time protocol", "a forecast made at time T uses only data that existed at T; enforced in the feature builder, unit-tested with poisoned futures"],
@@ -310,8 +310,8 @@ pres.addSection({ title: "Evaluation design" });
   ];
   rules.forEach(([h, b], i) => {
     const y = 1.95 + i * 1.47;
-    s.addText(h, { x: 6.5, y, w: 6.2, h: 0.4, fontSize: 16, bold: true, color: H.accent1, margin: 0, isTextBox: true });
-    s.addText(b, { x: 6.5, y: y + 0.42, w: 6.2, h: 0.95, fontSize: 13.5, color: H.dk1, margin: 0, isTextBox: true });
+    s.addText(h, { x: 6.5, y, w: 6.2, h: 0.4, fontSize: 16, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x: 6.5, y: y + 0.42, w: 6.2, h: 0.95, fontSize: 13.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   note(s,
     "The hard part is honest evaluation. The operator's published archive is revised until just before delivery, so in hindsight it looks nearly perfect, and scoring against it rewards hindsight. So, three rules. Every feature must have existed at issue time, enforced in code and tests. Calendar 2025 stayed sealed and was scored exactly once. And the operator comparison uses forward curves captured at the moment they were issued. (18 seconds)");
@@ -330,7 +330,7 @@ pres.addSection({ title: "Results" });
     { name: "NESO stored series (near-final, context only)", labels: HORIZON.horizon_h, values: HORIZON.neso_stored },
   ], {
     x: 0.6, y: 1.9, w: 6.6, h: 4.5,
-    chartColors: [H.accent3, H.accent1, H.accent2, H.accent5],
+    chartColors: [H.accent3, H.accent1, H.accent2, "A9A7A0"],
     lineDataSymbol: "none", lineSize: 2,
     catAxisTitle: "horizon, hours", showCatAxisTitle: true,
     valAxisTitle: "MAE, gCO2/kWh", showValAxisTitle: true,
@@ -353,11 +353,11 @@ pres.addSection({ title: "Results" });
   ];
   stats.forEach(([v, t, c], i) => {
     const y = 1.9 + i * 1.17;
-    s.addText(v, { x: 7.5, y, w: 2.1, h: 0.5, fontSize: 20, bold: true, color: c, margin: 0, isTextBox: true });
-    s.addText(t, { x: 9.65, y: y + 0.02, w: 3.1, h: 1.1, fontSize: 10.5, color: H.dk1, margin: 0, isTextBox: true });
+    s.addText(v, { x: 7.5, y, w: 2.1, h: 0.5, fontSize: 20, bold: true, color: c, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(t, { x: 9.65, y: y + 0.02, w: 3.1, h: 1.1, fontSize: 10.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText("Archived weather forecasts drive the gain: −42% in the matched ablation", {
-    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, bold: true, color: H.accent1, margin: 0, isTextBox: true,
+    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "On the sealed year: thirty-five percent better than persistence, and the eighty percent band covered eighty point two percent of half-hour windows. Against the operator's real forward forecasts, captured July to November twenty twenty-six, we are level at seven to twenty-four hours, about five percent behind at twenty-five to forty-eight, and the pooled gap is two point four percent, with an interval too wide to call it equivalence yet. Inside six hours the operator is clearly better, and I report that rather than hide it. (25 seconds)");
@@ -386,7 +386,7 @@ pres.addSection({ title: "Results" });
     fill: { color: H.lt1 }, rowH: 0.42, valign: "middle", margin: 0.06,
   });
   s.addText("365 nights of sealed 2025 · 21 kWh charge, 3 h, done by 08:00 · attributed emissions", {
-    x: 0.6, y: 4.95, w: 6.6, h: 0.55, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true,
+    x: 0.6, y: 4.95, w: 6.6, h: 0.55, fontSize: 11, color: H.accent5, margin: 0, isTextBox: true, valign: "top",
   });
   const points = [
     ["vs charging at plug-in", "the model recovers 846 g per charge, 86% of hindsight; its pick is dirtier than plug-in on only 2.7% of nights", H.accent1],
@@ -395,11 +395,11 @@ pres.addSection({ title: "Results" });
   ];
   points.forEach(([h, b], i) => {
     const y = 2.0 + i * 1.5;
-    s.addText(h, { x: 7.55, y, w: 5.15, h: 0.35, fontSize: 14.5, bold: true, color: points[i][2], margin: 0, isTextBox: true });
-    s.addText(b, { x: 7.55, y: y + 0.38, w: 5.15, h: 1.0, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true });
+    s.addText(h, { x: 7.55, y, w: 5.15, h: 0.35, fontSize: 14.5, bold: true, color: points[i][2], margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x: 7.55, y: y + 0.38, w: 5.15, h: 1.0, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText("The model's distinct contribution for this decision is the calibrated band; semester 2 targets loads where window selection itself can win", {
-    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, bold: true, color: H.accent1, margin: 0, isTextBox: true,
+    x: 0.6, y: 6.6, w: 12.1, h: 0.35, fontSize: 12, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "I replayed one concrete decision over the whole sealed year: plug in at six, need three hours of charge by eight in the morning. Against charging immediately, following the model saves eight hundred and forty-six grams a night, eighty-six percent of what a perfect forecast could get. Against a fixed half-past-midnight timer it saves nothing on average, because British nights are reliably clean, and on the twenty twenty-six window the operator's own curve actually picks slightly better windows than mine. So the honest conclusion: the value here is against unscheduled charging, and what my model adds is the calibrated band. All of this is simulation on historical actuals, not observed behaviour. (35 seconds)");
@@ -420,13 +420,13 @@ pres.addSection({ title: "Live system" });
   jobs.forEach(([h, b], i) => {
     const x = 0.6 + (i % 2) * 6.15;
     const y = 1.95 + Math.floor(i / 2) * 1.85;
-    s.addShape("ROUNDED_RECTANGLE", { x, y, w: 5.95, h: 1.65, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
-    s.addText(h, { x: x + 0.22, y: y + 0.14, w: 5.5, h: 0.38, fontSize: 15.5, bold: true, color: H.accent1, margin: 0, isTextBox: true });
-    s.addText(b, { x: x + 0.22, y: y + 0.54, w: 5.5, h: 1.0, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true });
+    s.addShape("roundRect", { x, y, w: 5.95, h: 1.65, fill: { color: H.lt2 }, line: { type: "none" }, rectRadius: 0.08 });
+    s.addText(h, { x: x + 0.22, y: y + 0.14, w: 5.5, h: 0.38, fontSize: 15.5, bold: true, color: H.accent1, margin: 0, isTextBox: true, valign: "top" });
+    s.addText(b, { x: x + 0.22, y: y + 0.54, w: 5.5, h: 1.0, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText(
     "Infrastructure cost: £0. Repository automation and free hosting, no secrets anywhere. At the measured cadence the archive still reaches ~1,500 captures (~135,000 scored windows) by June 2027, enough for bucket-level inference.",
-    { x: 0.6, y: 5.85, w: 12.1, h: 0.8, fontSize: 14, color: H.dk1, margin: 0, isTextBox: true }
+    { x: 0.6, y: 5.85, w: 12.1, h: 0.8, fontSize: 14, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,
     "And it runs itself: vintage capture on an hourly schedule, a nightly probabilistic forecast, weekly self-scoring, and a watchdog that emails me when anything stalls. It also fails honestly. GitHub delivers about one in seven of the scheduled captures, every gap is recorded permanently, and the watchdog caught three real stalls in the first week and recorded the recoveries. Even at that measured rate the archive reaches about fifteen hundred captures by June, which is enough for the statistics I need. Infrastructure cost: zero. (25 seconds)");
@@ -436,20 +436,20 @@ pres.addSection({ title: "Live system" });
 pres.addSection({ title: "Takeaway" });
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Takeaway" });
-  s.addText("Takeaway", { x: 0.9, y: 1.15, w: 8, h: 0.4, fontSize: 15, color: H.accent6, margin: 0, isTextBox: true });
+  s.addText("Takeaway", { x: 0.9, y: 1.15, w: 8, h: 0.4, fontSize: 15, color: H.accent6, margin: 0, isTextBox: true, valign: "top" });
   s.addText(
     "Open data gets within a few percent of the operator at day-ahead horizons, with calibrated uncertainty the operator doesn't publish.",
-    { x: 0.9, y: 1.7, w: 11.5, h: 1.9, fontSize: 32, bold: true, color: H.lt1, margin: 0, isTextBox: true }
+    { x: 0.9, y: 1.7, w: 11.5, h: 1.9, fontSize: 32, bold: true, color: H.lt1, margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
     "Semester 2 builds the payoff on top: a carbon-aware scheduler (duration and deadline in, recommended start window out) consuming exactly this forecast feed, aimed at loads where window selection can beat a fixed rule, while the vintage archive keeps accumulating.",
-    { x: 0.9, y: 3.9, w: 11.0, h: 1.2, fontSize: 16, color: "DCE8E2", margin: 0, isTextBox: true }
+    { x: 0.9, y: 3.9, w: 11.0, h: 1.2, fontSize: 16, color: "DCE8E2", margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText("Live now:  gb-carbon-forecast-go.streamlit.app\nCode and every number regenerable:  github.com/k-chetan/gb-carbon-forecast", {
-    x: 0.9, y: 5.4, w: 11.0, h: 0.8, fontSize: 14, color: H.accent6, margin: 0, isTextBox: true,
+    x: 0.9, y: 5.4, w: 11.0, h: 0.8, fontSize: 14, color: "CFE4D9", margin: 0, isTextBox: true, valign: "top",
   });
   s.addText("attributed emissions under NESO's methodology · national scoring only · independent research, not affiliated with NESO", {
-    x: 0.9, y: 6.75, w: 11.5, h: 0.35, fontSize: 11, color: "AFC8BC", margin: 0, isTextBox: true,
+    x: 0.9, y: 6.75, w: 11.5, h: 0.35, fontSize: 11, color: "C9DAD1", margin: 0, isTextBox: true, valign: "top",
   });
   note(s,
     "So: open data plus an honest protocol gets within a few percent of the operator at day-ahead horizons, with calibrated uncertainty the operator does not publish. Next semester a carbon-aware scheduler builds on this feed, aimed at the loads where picking windows actually beats a fixed rule. The app is live now. Thank you. (15 seconds; whole talk about three and a half minutes)");
