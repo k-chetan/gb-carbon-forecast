@@ -32,8 +32,8 @@ const H = THEME.colors;
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
-pres.author = "[Author name]";
-pres.subject = "GB Carbon-Intensity Forecaster, MSc semester 1";
+pres.author = "Chetan Kumar";
+pres.subject = "GB Carbon-Intensity Forecaster, M.Tech semester 1";
 pres.title = "Forecasting GB grid carbon intensity, 48 hours ahead";
 const C = pres.SchemeColor;
 
@@ -102,7 +102,7 @@ function statCard(slide, { x, y, w, h = 1.95, value, label, sub, color = H.accen
 pres.addSection({ title: "Opening" });
 {
   const s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
-  s.addText("MSc project · semester 1 of 2", {
+  s.addText("M.Tech project · semester 1 of 2", {
     x: 0.9, y: 1.5, w: 8, h: 0.4, fontSize: 15, color: H.accent6, margin: 0, isTextBox: true, valign: "top",
   });
   s.addText("Forecasting GB grid carbon intensity,\n48 hours ahead", {
@@ -113,7 +113,7 @@ pres.addSection({ title: "Opening" });
     { x: 0.9, y: 4.05, w: 10.6, h: 0.9, fontSize: 18, color: "DCE8E2", margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
-    "[Author name] · [Programme], [University] · [Month 2026]      gb-carbon-forecast-go.streamlit.app",
+    "Chetan Kumar · M.Tech AI & DSE, IIT Patna · November 2026      gb-carbon-forecast-go.streamlit.app",
     { x: 0.9, y: 6.6, w: 11.5, h: 0.4, fontSize: 13, color: "AFC8BC", margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,

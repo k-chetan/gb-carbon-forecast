@@ -38,12 +38,11 @@
   ]
   #v(2.2cm)
   #text(size: 12pt)[
-    [TO BE FILLED: Author name]\
-    [TO BE FILLED: Student number]\
-    [TO BE FILLED: Degree programme]\
-    [TO BE FILLED: Department and university]\
-    [TO BE FILLED: Supervisor]\
-    [TO BE FILLED: Submission date]
+    Chetan Kumar\
+    M.Tech AI & DSE\
+    IIT Patna\
+    Supervisor: Shubham Singh\
+    29 November 2026
   ]
   #v(1.6cm)
   #text(size: 10pt, fill: rgb("#52514e"))[
@@ -459,8 +458,9 @@ The anchor that involves a learned model re-runs one pilot experiment, once,
 without any tuning. All genuine model development used validation windows
 inside the training years.
 
-The pilot predates this repository and its artifacts are kept outside it, so
-its numbers enter this report only through the reproduction above. The
+The pilot was exploratory work done before anything in this project was
+committed, and its artifacts stayed outside the repository, so its numbers
+enter this report only through the reproduction above. The
 repository itself was assembled over a short span (first commit 2026-11-21),
 which timestamps alone cannot distinguish from development against the test
 year. Three mechanisms enforce the seal regardless: the scoring script
