@@ -164,8 +164,6 @@ and cannot be reconstructed.
   forecast issuance, weekly self-scoring and a daily health check run
   unattended on repository infrastructure, so the prospective comparison data
   keeps growing without manual work and is refreshed once before submission.
-  Collecting time-dependent evidence this way was a deliberate design choice
-  rather than a workaround.
 
 == Scope
 
@@ -597,9 +595,8 @@ days at this build, so this part is still small by construction: 52 operator
 captures and 566 matured matched windows, too few for block inference. This
 leg scores the deployed model's issued forecasts against the logged operator
 curves at matched issue times, so unlike the sealed evaluation it measures
-the deployed refit, and it is labelled that way wherever it appears. What
-matters is the accumulation rate, and the projection must use the measured
-delivery rather than the designed cadence: the platform runs the hourly
+the deployed refit, and it is labelled that way wherever it appears. The projection
+must use the measured delivery rate rather than the designed cadence: the platform runs the hourly
 schedule best-effort and delivered 6.8 captures per day over the first 8.7
 days, 14% of the design, with 27 gaps over two hours recorded in the
 manifest. At the measured rate, about 1,500 captures (roughly 135,000 scored
@@ -656,7 +653,7 @@ what the intensity actually was. Over the 365 nights of the sealed year:
     charge.],
 ) <tab-replay>
 
-Two results matter. Against charging at plug-in, the model recovers 846 g
+Against charging at plug-in, the model recovers 846 g
 per charge, 86% of the 983 g a perfect forecast would recover, and its pick
 is dirtier than charging immediately on only 2.7% of nights. Against the
 fixed timer the model recovers nothing on average (−3 g with the
@@ -690,7 +687,7 @@ rather than by hand. Five of them run unattended on repository
 infrastructure (GitHub Actions) and write versioned artifacts that both the
 application and this report read.
 
-- _vintage-logger_ (hourly, minutes 17 and 47) captures the operator's forward
+- _vintage-logger_ (scheduled hourly at :17 and :47) captures the operator's forward
   48-hour national curve, about 96 half-hour windows per capture, to a
   dedicated branch. A manifest records capture counts and any gaps, and gaps
   are permanent because vintages cannot be re-requested.
@@ -888,6 +885,8 @@ EV case largely cannot.
 "src/gbcarbon/        neso.py vintage.py scoring.py watchdog.py
                      features.py train.py evaluate.py forecast.py
 scripts/             verify_weather_coverage.py cross_check_history.py
+                     pooled_operator_test.py decision_replay.py
+                     joint_coverage.py capture_cadence.py
                      build_community_vintages.py reproduce_anchors.py
                      eda.py ablation.py run_sealed_evaluation.py
                      score_operator_legs.py report_figures.py
@@ -907,11 +906,12 @@ report/              this document, its data file, figures, references")
   0.05, 127 leaves, minimum 100 samples per leaf, 90% row and column
   subsampling, seed 42), three quantile heads (0.1 / 0.5 / 0.9), and a
   trailing conformal window of 30 days with day-level updates. The
-  sealed-eval runs are Track A `#sealed.models.track_a.run` (trained
+  sealed-eval runs are Track A #raw(sealed.models.track_a.run) (trained
   2018-01-01 to 2024-12-29, two-hourly issues) and Track B
-  `#sealed.models.track_b.run` (trained 2024-04-01 to 2024-12-29, hourly
+  #raw(sealed.models.track_b.run) (trained 2024-04-01 to 2024-12-29, hourly
   issues). The deployed model is a tagged refit of Track B through the
-  present; the report does not cite it. Every run directory under `runs/`
+  present; it appears in this report only in the labelled Leg 3 and
+  self-scoring sections. Every run directory under `runs/`
   stores its full configuration, feature list, git hash and metrics as JSON.
 ]
 
