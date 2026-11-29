@@ -6,6 +6,12 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 sys.path.insert(0, str(Path(__file__).parent))
 
+# The host re-reads this script on every run but keeps imported modules
+# cached for the life of the process, so a pushed change to views/ or src/
+# would otherwise not serve until the next full restart.
+for _name in [n for n in sys.modules if n.split(".")[0] in ("views", "gbcarbon")]:
+    del sys.modules[_name]
+
 from gbcarbon import neso  # noqa: E402
 from views import common, evaluation, forecast, model_card  # noqa: E402
 
