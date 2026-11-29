@@ -1,0 +1,22 @@
+{
+  "computed_utc": "2026-11-29T05:31Z",
+  "note": "Exploratory analysis on the sealed Track B predictions, horizons 7-48 h, non-overlapping blocks. Marginal half-hour coverage does not transfer to multi-window events.",
+  "marginal_half_hour_coverage_7_48h": 0.8022,
+  "blocks": {
+    "1h_blocks": {
+      "n_blocks": 359160,
+      "joint_all_windows_inside": 0.7785,
+      "block_mean_inside_mean_band": 0.8063
+    },
+    "3h_blocks": {
+      "n_blocks": 113880,
+      "joint_all_windows_inside": 0.6996,
+      "block_mean_inside_mean_band": 0.8152
+    },
+    "6h_blocks": {
+      "n_blocks": 52560,
+      "joint_all_windows_inside": 0.6059,
+      "block_mean_inside_mean_band": 0.8291
+    }
+  }
+}

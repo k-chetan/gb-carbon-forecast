@@ -1,0 +1,246 @@
+{
+  "computed_utc": "2026-11-29T05:32Z",
+  "charge_kwh": 21.0,
+  "note": "Simulated replay of attributed emissions (NESO methodology) against published actuals. No observed user behaviour; no causal or metered claim. Savings in grams CO2e per 21 kWh charge.",
+  "sealed_2025_grid": {
+    "plugin_1700_deadline_0700": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 159.7,
+        "fixed_0030": 113.8,
+        "model_p50": 114.3,
+        "model_p90": 113.8,
+        "oracle": 108.7,
+        "worst": 165.5
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 963.0,
+        "model_p50": 955.0,
+        "model_p90": 964.0,
+        "oracle": 1072.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -9.0,
+        "model_p90": 1.0,
+        "oracle": 109.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.89,
+      "model_p50_nights_worse_than_charge_now": 0.027,
+      "model_p90_share_of_oracle_saving_vs_now": 0.899,
+      "model_p90_nights_worse_than_charge_now": 0.025
+    },
+    "plugin_1700_deadline_0800": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 159.7,
+        "fixed_0030": 113.8,
+        "model_p50": 114.0,
+        "model_p90": 113.5,
+        "oracle": 107.5,
+        "worst": 167.5
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 963.0,
+        "model_p50": 960.0,
+        "model_p90": 971.0,
+        "oracle": 1098.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -4.0,
+        "model_p90": 8.0,
+        "oracle": 134.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.874,
+      "model_p50_nights_worse_than_charge_now": 0.027,
+      "model_p90_share_of_oracle_saving_vs_now": 0.885,
+      "model_p90_nights_worse_than_charge_now": 0.025
+    },
+    "plugin_1800_deadline_0700": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 154.3,
+        "fixed_0030": 113.8,
+        "model_p50": 114.2,
+        "model_p90": 113.7,
+        "oracle": 108.7,
+        "worst": 160.8
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 850.0,
+        "model_p50": 842.0,
+        "model_p90": 853.0,
+        "oracle": 957.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -8.0,
+        "model_p90": 4.0,
+        "oracle": 108.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.879,
+      "model_p50_nights_worse_than_charge_now": 0.027,
+      "model_p90_share_of_oracle_saving_vs_now": 0.891,
+      "model_p90_nights_worse_than_charge_now": 0.033
+    },
+    "plugin_1800_deadline_0800": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 154.3,
+        "fixed_0030": 113.8,
+        "model_p50": 114.0,
+        "model_p90": 113.4,
+        "oracle": 107.5,
+        "worst": 163.2
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 850.0,
+        "model_p50": 846.0,
+        "model_p90": 859.0,
+        "oracle": 983.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -3.0,
+        "model_p90": 9.0,
+        "oracle": 134.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.861,
+      "model_p50_nights_worse_than_charge_now": 0.027,
+      "model_p90_share_of_oracle_saving_vs_now": 0.873,
+      "model_p90_nights_worse_than_charge_now": 0.033
+    },
+    "plugin_1900_deadline_0700": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 143.3,
+        "fixed_0030": 113.8,
+        "model_p50": 114.2,
+        "model_p90": 113.6,
+        "oracle": 108.7,
+        "worst": 153.1
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 619.0,
+        "model_p50": 612.0,
+        "model_p90": 623.0,
+        "oracle": 726.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -7.0,
+        "model_p90": 4.0,
+        "oracle": 107.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.843,
+      "model_p50_nights_worse_than_charge_now": 0.052,
+      "model_p90_share_of_oracle_saving_vs_now": 0.858,
+      "model_p90_nights_worse_than_charge_now": 0.058
+    },
+    "plugin_1900_deadline_0800": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 143.3,
+        "fixed_0030": 113.8,
+        "model_p50": 113.9,
+        "model_p90": 113.3,
+        "oracle": 107.5,
+        "worst": 156.3
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 619.0,
+        "model_p50": 616.0,
+        "model_p90": 630.0,
+        "oracle": 751.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -2.0,
+        "model_p90": 12.0,
+        "oracle": 133.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.82,
+      "model_p50_nights_worse_than_charge_now": 0.052,
+      "model_p90_share_of_oracle_saving_vs_now": 0.839,
+      "model_p90_nights_worse_than_charge_now": 0.058
+    },
+    "plugin_2000_deadline_0700": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 130.4,
+        "fixed_0030": 113.8,
+        "model_p50": 114.1,
+        "model_p90": 113.6,
+        "oracle": 108.8,
+        "worst": 145.4
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 347.0,
+        "model_p50": 343.0,
+        "model_p90": 351.0,
+        "oracle": 454.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": -5.0,
+        "model_p90": 4.0,
+        "oracle": 107.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.755,
+      "model_p50_nights_worse_than_charge_now": 0.104,
+      "model_p90_share_of_oracle_saving_vs_now": 0.774,
+      "model_p90_nights_worse_than_charge_now": 0.112
+    },
+    "plugin_2000_deadline_0800": {
+      "n_nights": 365,
+      "mean_intensity_g_per_kwh": {
+        "charge_now": 130.4,
+        "fixed_0030": 113.8,
+        "model_p50": 113.8,
+        "model_p90": 113.3,
+        "oracle": 107.5,
+        "worst": 149.5
+      },
+      "saving_g_per_charge_vs_charge_now": {
+        "fixed_0030": 347.0,
+        "model_p50": 348.0,
+        "model_p90": 358.0,
+        "oracle": 480.0
+      },
+      "saving_g_per_charge_vs_fixed_0030": {
+        "model_p50": 0.0,
+        "model_p90": 10.0,
+        "oracle": 132.0
+      },
+      "model_p50_share_of_oracle_saving_vs_now": 0.725,
+      "model_p50_nights_worse_than_charge_now": 0.107,
+      "model_p90_share_of_oracle_saving_vs_now": 0.746,
+      "model_p90_nights_worse_than_charge_now": 0.115
+    }
+  },
+  "window_2026_jul_nov": {
+    "n_nights": 56,
+    "mean_intensity_g_per_kwh": {
+      "charge_now": 148.6,
+      "fixed_0030": 117.0,
+      "model_p50": 115.4,
+      "operator": 108.8,
+      "oracle": 103.6,
+      "worst": 158.3
+    },
+    "saving_g_per_charge_vs_charge_now": {
+      "fixed_0030": 664.0,
+      "model_p50": 696.0,
+      "operator": 835.0,
+      "oracle": 945.0
+    },
+    "saving_g_per_charge_vs_fixed_0030": {
+      "model_p50": 32.0,
+      "operator": 171.0,
+      "oracle": 281.0
+    },
+    "model_p50_share_of_oracle_saving_vs_now": 0.737,
+    "model_p50_nights_worse_than_charge_now": 0.107,
+    "operator_share_of_oracle_saving_vs_now": 0.884,
+    "operator_nights_worse_than_charge_now": 0.089
+  },
+  "live_forecast_gaps": {
+    "days_observed": 8,
+    "days_without_forecast": [],
+    "note": "On a day without a fresh forecast the fallback is the fixed timer."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "computed_utc": "2026-11-29T05:30Z",
+  "note": "Exploratory. Measured scheduler delivery, not the designed cadence. The designed cadence is 48 captures/day (two cron entries per hour).",
+  "window": [
+    "2026-11-21 10:05:00+00:00",
+    "2026-11-29 02:14:00+00:00"
+  ],
+  "captures": 52,
+  "captures_per_day_measured": 6.8,
+  "designed_captures_per_day": 48,
+  "delivery_ratio": 0.141,
+  "gaps_over_2h": 27,
+  "gap_hours_total": 158.6,
+  "projected_captures_by_2027_06_30": 1494,
+  "projected_scored_windows_by_2027_06_30": 134539,
+  "model_forecasts_per_day_measured": 2.11
+}
