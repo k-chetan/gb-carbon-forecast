@@ -6,16 +6,22 @@ trained on. Builds one issue's feature frame, predicts p10/p50/p90, and
 writes ``forecasts/latest.json`` plus a dated copy under
 ``forecasts/history/`` that is never modified afterwards.
 
+Intervals are recalibrated per issue from the trailing 30 days of matured,
+scored forecasts (the design the sealed evaluation used), seeded by the
+static training-time offsets until enough windows mature per bucket.
+
 JSON schema (stable; the Semester 2 scheduler consumes it):
     {
-      "schema_version": "1.0",
+      "schema_version": "1.1",
       "issued_utc": "2026-11-22T03:07Z",
       "model": "<run id of the deployed bundle>",
       "unit": "gCO2e/kWh (attributed, national GB)",
+      "calibration": {"method": ..., "offsets": {...}, "per_bucket": {...}},
       "windows": [
         {"start": ..., "end": ..., "p10": ..., "p50": ..., "p90": ...}, x96
       ]
     }
+1.1 adds the additive "calibration" block; windows are unchanged.
 """
 
 from __future__ import annotations
@@ -29,12 +35,14 @@ from pathlib import Path
 import pandas as pd
 import requests
 
-from gbcarbon import evaluate, features, neso
+from gbcarbon import conformal, evaluate, features, neso
+from gbcarbon.metrics import bucket_of
 from gbcarbon.train import gb_holiday_dates
 from gbcarbon.weather import BASE_VARS, POINTS, PREV_URL
 
 DEPLOYED_DIR = Path("models/deployed")
-SCHEMA_VERSION = "1.0"
+SCORES_PATH = Path("results/prospective_model_scores.parquet")
+SCHEMA_VERSION = "1.1"  # 1.1 adds the additive "calibration" block
 
 
 def fetch_recent_history(now: datetime, days: int = 16) -> pd.DataFrame:
@@ -94,6 +102,25 @@ def fetch_prev_runs_live(pause: float = 0.3) -> pd.DataFrame:
     return df
 
 
+def current_offsets(
+    bundle: evaluate.ModelBundle, now: pd.Timestamp
+) -> tuple[dict[str, float], dict[str, dict]]:
+    """Trailing conformal offsets from the job's own scored history.
+
+    Static offsets decay under regime shift, so serving recalibrates from
+    the trailing 30 days of matured, scored forecasts, exactly as the
+    evaluated design does. Until a bucket has enough matured windows it
+    keeps the seed offsets fitted at training time.
+    """
+    seed = bundle.conformal["offsets"]
+    scored = pd.read_parquet(SCORES_PATH) if SCORES_PATH.exists() else pd.DataFrame()
+    if len(scored) and "widen_applied" not in scored.columns:
+        # rows scored before the calibration block existed were served with
+        # the static seed offsets
+        scored = scored.assign(widen_applied=scored["bucket"].map(seed).fillna(0.0))
+    return conformal.serving_offsets(scored, seed, now)
+
+
 def issue_forecast(now: datetime | None = None) -> dict:
     bundle = evaluate.ModelBundle(DEPLOYED_DIR)
     now = now or datetime.now(UTC)
@@ -118,7 +145,11 @@ def issue_forecast(now: datetime | None = None) -> dict:
         if missing > 0.05:
             raise RuntimeError(f"day2 weather {missing:.0%} missing at inference")
 
-    preds = bundle.predict(frame)
+    preds = bundle.predict(frame, calibrate=False)
+    offsets, cal_meta = current_offsets(bundle, issue)
+    widen = bucket_of(preds["horizon_h"]).map(offsets).fillna(0.0).to_numpy()
+    preds["p10"] = (preds["p10"] - widen).clip(upper=preds["p50"])
+    preds["p90"] = (preds["p90"] + widen).clip(lower=preds["p50"])
     assert (preds["p10"] <= preds["p50"]).all() and (preds["p50"] <= preds["p90"]).all()
 
     windows = [
@@ -138,6 +169,11 @@ def issue_forecast(now: datetime | None = None) -> dict:
         "issued_utc": issue.strftime(neso.TS_FMT),
         "model": bundle.config["run_id"],
         "unit": "gCO2e/kWh (attributed, national GB)",
+        "calibration": {
+            "method": "trailing_30d_conformal_seeded_static",
+            "offsets": {k: round(v, 3) for k, v in offsets.items()},
+            "per_bucket": cal_meta,
+        },
         "windows": windows,
     }
 
