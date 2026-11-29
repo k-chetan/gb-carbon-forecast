@@ -31,7 +31,9 @@ def main() -> int:
         # clip below the chart captions: the page's lower band is empty and
         # the host pins floating badges to the viewport bottom corner
         page.screenshot(
-            path=str(OUT), full_page=False, clip={"x": 0, "y": 0, "width": 1280, "height": 980}
+            path=str(OUT),
+            full_page=False,
+            clip={"x": 0, "y": 0, "width": 1280, "height": 980},
         )
         browser.close()
     print(f"screenshot -> {OUT}")
