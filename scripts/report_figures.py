@@ -82,7 +82,14 @@ def fig_horizon_curves() -> bool:
             )
     ax.set_xlabel("horizon (hours)")
     ax.set_ylabel("MAE (gCO₂/kWh)")
-    ax.legend(frameon=False, fontsize=8, ncol=2)
+    ax.legend(
+        fontsize=8,
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        edgecolor=GRID,
+        framealpha=0.92,
+    )
     save(fig, "horizon_curves.png")
     return True
 
@@ -121,7 +128,9 @@ def fig_ablation() -> bool:
         )
     ax.set_xticks(list(x), buckets)
     ax.set_ylabel("validation MAE (gCO₂/kWh)")
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(
+        fontsize=8, frameon=True, facecolor="white", edgecolor=GRID, framealpha=0.92
+    )
     save(fig, "ablation.png")
     return True
 
@@ -142,7 +151,9 @@ def fig_calibration() -> bool:
     ax.set_xticks(range(3), ["1–6 h", "7–24 h", "25–48 h"])
     ax.set_ylabel("80% interval coverage")
     ax.set_ylim(0.5, 1.0)
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(
+        fontsize=8, frameon=True, facecolor="white", edgecolor=GRID, framealpha=0.92
+    )
     save(fig, "calibration.png")
     return True
 
@@ -160,7 +171,9 @@ def fig_fan_example() -> bool:
     ax.plot(df["start"], df["p50"], color=BLUE, lw=1.8, label="p50")
     ax.set_ylabel("gCO₂/kWh")
     ax.set_title(f"Forecast issued {payload['issued_utc']}")
-    ax.legend(frameon=False, fontsize=8)
+    ax.legend(
+        fontsize=8, frameon=True, facecolor="white", edgecolor=GRID, framealpha=0.92
+    )
     save(fig, "fan_example.png")
     return True
 
@@ -240,6 +253,10 @@ def main() -> int:
         "ablation": read_json("results/ablation.json"),
         "legs": read_json("results/legs/legs.json"),
         "live": read_json("results/prospective_summary.json"),
+        "pooled": read_json("results/exploratory/pooled_operator_test.json"),
+        "replay": read_json("results/exploratory/decision_replay.json"),
+        "joint_coverage": read_json("results/exploratory/joint_coverage.json"),
+        "cadence": read_json("results/exploratory/capture_cadence.json"),
         "weather_coverage": read_json("data/raw/weather_coverage.json"),
         "manifest": read_json("data/raw/manifest.json"),
         "eda": read_json("results/eda/summary_stats.json"),

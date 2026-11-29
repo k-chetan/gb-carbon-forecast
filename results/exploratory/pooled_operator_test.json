@@ -1,0 +1,200 @@
+{
+  "computed_utc": "2026-11-29T05:30Z",
+  "note": "Exploratory analysis. Community-archive vintages at matched issue times, 2026-07 onward; out of sample for models trained through 2024. Equivalence flag = bootstrap 95% CI of the MAE difference entirely within +/-5.0% of the operator MAE.",
+  "models": {
+    "track_a": [
+      {
+        "bucket": "01_06h",
+        "n": 6587,
+        "mae_model": 24.16,
+        "mae_operator": 20.65,
+        "delta_pct": 16.99,
+        "diff_ci95_g": [
+          1.203,
+          5.786
+        ],
+        "diff_ci95_pct_of_operator": [
+          5.83,
+          28.01
+        ],
+        "bootstrap_p": 0.00304,
+        "dm_p": 0.00265,
+        "dm_stat": 3.005,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "07_24h",
+        "n": 19535,
+        "mae_model": 36.93,
+        "mae_operator": 26.49,
+        "delta_pct": 39.41,
+        "diff_ci95_g": [
+          8.271,
+          12.609
+        ],
+        "diff_ci95_pct_of_operator": [
+          31.22,
+          47.6
+        ],
+        "bootstrap_p": 0.0,
+        "dm_p": 0.0,
+        "dm_stat": 9.499,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "25_48h",
+        "n": 24657,
+        "mae_model": 42.14,
+        "mae_operator": 26.47,
+        "delta_pct": 59.23,
+        "diff_ci95_g": [
+          13.558,
+          17.816
+        ],
+        "diff_ci95_pct_of_operator": [
+          51.23,
+          67.32
+        ],
+        "bootstrap_p": 0.0,
+        "dm_p": 0.0,
+        "dm_stat": 10.337,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "07_48h_pooled",
+        "n": 44192,
+        "mae_model": 39.84,
+        "mae_operator": 26.48,
+        "delta_pct": 50.47,
+        "diff_ci95_g": [
+          11.922,
+          14.78
+        ],
+        "diff_ci95_pct_of_operator": [
+          45.03,
+          55.82
+        ],
+        "bootstrap_p": 0.0,
+        "dm_p": 0.0,
+        "dm_stat": 13.978,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "overall",
+        "n": 50779,
+        "mae_model": 37.81,
+        "mae_operator": 25.72,
+        "delta_pct": 46.98,
+        "diff_ci95_g": [
+          10.789,
+          13.309
+        ],
+        "diff_ci95_pct_of_operator": [
+          41.94,
+          51.74
+        ],
+        "bootstrap_p": 0.0,
+        "dm_p": 0.0,
+        "dm_stat": 15.107,
+        "equivalent_at_5pct_margin": false
+      }
+    ],
+    "track_b": [
+      {
+        "bucket": "01_06h",
+        "n": 6587,
+        "mae_model": 25.12,
+        "mae_operator": 20.65,
+        "delta_pct": 21.64,
+        "diff_ci95_g": [
+          1.972,
+          7.135
+        ],
+        "diff_ci95_pct_of_operator": [
+          9.55,
+          34.54
+        ],
+        "bootstrap_p": 0.0008,
+        "dm_p": 0.00093,
+        "dm_stat": 3.312,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "07_24h",
+        "n": 19535,
+        "mae_model": 26.39,
+        "mae_operator": 26.49,
+        "delta_pct": -0.39,
+        "diff_ci95_g": [
+          -1.594,
+          1.42
+        ],
+        "diff_ci95_pct_of_operator": [
+          -6.02,
+          5.36
+        ],
+        "bootstrap_p": 0.89185,
+        "dm_p": 0.89309,
+        "dm_stat": -0.134,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "25_48h",
+        "n": 24657,
+        "mae_model": 27.7,
+        "mae_operator": 26.47,
+        "delta_pct": 4.64,
+        "diff_ci95_g": [
+          0.065,
+          2.494
+        ],
+        "diff_ci95_pct_of_operator": [
+          0.25,
+          9.42
+        ],
+        "bootstrap_p": 0.04773,
+        "dm_p": 0.14175,
+        "dm_stat": 1.469,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "07_48h_pooled",
+        "n": 44192,
+        "mae_model": 27.12,
+        "mae_operator": 26.48,
+        "delta_pct": 2.42,
+        "diff_ci95_g": [
+          -0.242,
+          1.559
+        ],
+        "diff_ci95_pct_of_operator": [
+          -0.91,
+          5.89
+        ],
+        "bootstrap_p": 0.16178,
+        "dm_p": 0.26354,
+        "dm_stat": 1.118,
+        "equivalent_at_5pct_margin": false
+      },
+      {
+        "bucket": "overall",
+        "n": 50779,
+        "mae_model": 26.86,
+        "mae_operator": 25.72,
+        "delta_pct": 4.42,
+        "diff_ci95_g": [
+          0.372,
+          1.959
+        ],
+        "diff_ci95_pct_of_operator": [
+          1.45,
+          7.62
+        ],
+        "bootstrap_p": 0.00633,
+        "dm_p": 0.02246,
+        "dm_stat": 2.282,
+        "equivalent_at_5pct_margin": false
+      }
+    ]
+  }
+}

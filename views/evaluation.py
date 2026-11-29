@@ -22,8 +22,10 @@ LEG_LABELS = {
     ),
     "leg3": (
         "Leg 3 · vs this project's own logged vintages",
-        "Vintages logged hourly here since Nov 2026. The sample starts small "
-        "and grows over time; it is re-scored before submission.",
+        "Operator vintages logged here since Nov 2026, scored against the "
+        "deployed model's issued forecasts at matched issue times. The "
+        "sample starts small and grows over time; it is re-scored before "
+        "submission.",
     ),
 }
 
@@ -112,7 +114,9 @@ def show() -> None:
                         "model": row["mae_a"],
                         "reference": row["mae_b"],
                         "Δ%": row["delta_pct"],
-                        "p (DM)": row["dm_p"],
+                        "p (DM)": "<1e-5"
+                        if row["dm_p"] < 1e-5
+                        else f"{row['dm_p']:.3f}",
                     }
                 )
             st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")

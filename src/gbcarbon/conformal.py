@@ -76,3 +76,47 @@ def apply_trailing(
     out["p90"] = out["p90"] + widen
     out["conformal_widen"] = widen
     return out.drop(columns=["bucket"])
+
+
+def serving_offsets(
+    scored: pd.DataFrame,
+    seed_offsets: dict[str, float],
+    now: pd.Timestamp,
+    alpha: float = ALPHA,
+    window: pd.Timedelta = WINDOW,
+    min_n: int = MIN_N,
+) -> tuple[dict[str, float], dict[str, dict]]:
+    """Per-bucket serving offsets from the nightly job's own scored history.
+
+    ``scored`` is the prospective model-score table: served p10/p90, the
+    published actual, the horizon bucket and the offset applied when that
+    forecast was served (``widen_applied``). Undoing the applied offset
+    recovers the raw conformity score, so serving recalibrates exactly as
+    the evaluated design does. A bucket with fewer than ``min_n`` matured
+    windows in the trailing window keeps its seed offset from training.
+    """
+    usable = (
+        scored.dropna(subset=["actual"])
+        if len(scored)
+        else pd.DataFrame(columns=["window_start", "bucket"])
+    )
+    offsets: dict[str, float] = {}
+    meta: dict[str, dict] = {}
+    for bucket in ("01_06h", "07_24h", "25_48h"):
+        seed = float(seed_offsets.get(bucket, 0.0))
+        pool = usable[
+            (usable["bucket"] == bucket)
+            & (usable["window_start"] < now)
+            & (usable["window_start"] >= now - window)
+        ]
+        if len(pool) >= min_n:
+            raw = np.maximum(
+                pool["p10"] + pool["widen_applied"] - pool["actual"],
+                pool["actual"] - (pool["p90"] - pool["widen_applied"]),
+            ).to_numpy(dtype=float)
+            offsets[bucket] = _finite_sample_q(raw, alpha)
+            meta[bucket] = {"mode": "trailing", "n": int(len(pool))}
+        else:
+            offsets[bucket] = seed
+            meta[bucket] = {"mode": "static_seed", "n": int(len(pool))}
+    return offsets, meta

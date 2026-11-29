@@ -23,6 +23,14 @@ as a feature, over 96 half-hour horizons, with conformal interval calibration
 per horizon bucket. Track A uses lag and calendar features on the full
 history; Track B adds archived weather forecasts on the window where those
 are available.
+
+**Served intervals.** The nightly job recalibrates the 80% band per issue
+from the trailing 30 days of matured, scored forecasts, the same design the
+sealed evaluation used. A horizon bucket keeps its static training-time
+offsets until at least 400 of its windows have matured; each forecast JSON
+records which mode applied. The sealed 80.2% coverage belongs to the
+evaluated models, not to the served refit, whose coverage accrues on the
+Evaluation page as forecasts mature.
 """
     )
 
@@ -31,10 +39,11 @@ are available.
     deployed_id = deployed["config"]["run_id"] if deployed else "pending"
     st.markdown(
         f"""
-**Evaluated vs deployed.** The report numbers come from models trained only
-on data before the sealed year (`{split_a}`, `{split_b}`). The app serves a
-separate refit on all data through the present (`{deployed_id}`). The report
-does not cite the deployed model.
+**Evaluated vs deployed.** The report's headline numbers come from models
+trained only on data before the sealed year (`{split_a}`, `{split_b}`). The
+app serves a separate refit on all data through the present
+(`{deployed_id}`), which the report cites only in its labelled Leg 3 and
+self-scoring sections.
 """
     )
 

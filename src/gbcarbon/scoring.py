@@ -140,23 +140,42 @@ def summarize(scored: pd.DataFrame, vintages: pd.DataFrame, now: datetime) -> di
     }
 
 
-def load_model_forecasts(forecast_dir: Path) -> pd.DataFrame:
-    """All dated nightly forecasts (this project's own vintages)."""
+def load_model_forecasts(
+    forecast_dir: Path, default_offsets: dict[str, float] | None = None
+) -> pd.DataFrame:
+    """All dated nightly forecasts (this project's own vintages).
+
+    Each row carries ``widen_applied``, the conformal offset the serving job
+    applied to that window, read from the forecast's ``calibration`` block.
+    Forecasts issued before that block existed were served with the deployed
+    bundle's static offsets, passed in as ``default_offsets``.
+    """
     rows = []
     for path in sorted((forecast_dir / "history").glob("*.json")):
         payload = json.loads(path.read_text())
         issued = payload["issued_utc"]
+        offsets = payload.get("calibration", {}).get("offsets") or default_offsets
         for w in payload["windows"]:
-            rows.append((issued, w["start"], w["p10"], w["p50"], w["p90"]))
-    df = pd.DataFrame(rows, columns=["issued_utc", "window_start", "p10", "p50", "p90"])
+            rows.append((issued, w["start"], w["p10"], w["p50"], w["p90"], offsets))
+    df = pd.DataFrame(
+        rows,
+        columns=["issued_utc", "window_start", "p10", "p50", "p90", "offsets"],
+    )
     if df.empty:
-        return df
+        return df.drop(columns=["offsets"])
     df["issued_utc"] = pd.to_datetime(
         df["issued_utc"], format="%Y-%m-%dT%H:%MZ", utc=True
     )
     df["window_start"] = pd.to_datetime(
         df["window_start"], format="%Y-%m-%dT%H:%MZ", utc=True
     )
+    hours = (df["window_start"] - df["issued_utc"]).dt.total_seconds() / 3600
+    buckets = hours.map(horizon_bucket)
+    df["widen_applied"] = [
+        float(off.get(bucket, 0.0)) if isinstance(off, dict) and bucket else 0.0
+        for off, bucket in zip(df["offsets"], buckets, strict=True)
+    ]
+    df = df.drop(columns=["offsets"])
     return df.drop_duplicates(subset=["issued_utc", "window_start"])
 
 
@@ -204,7 +223,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"compacted -> {path}")
 
     vintages = load_vintages(vintage_dir)
-    model_forecasts = load_model_forecasts(Path("forecasts"))
+    deployed_cal = Path("models/deployed/conformal.json")
+    default_offsets = (
+        json.loads(deployed_cal.read_text()).get("offsets", {})
+        if deployed_cal.exists()
+        else {}
+    )
+    model_forecasts = load_model_forecasts(Path("forecasts"), default_offsets)
 
     starts = [
         df["window_start"].min() for df in (vintages, model_forecasts) if not df.empty

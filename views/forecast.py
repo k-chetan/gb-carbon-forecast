@@ -63,14 +63,19 @@ def recent_actuals(hours: int = 12) -> pd.DataFrame:
     return df.dropna()
 
 
-def cleanest_window(df: pd.DataFrame, col: str, hours: int = 3) -> str:
+def cleanest_window(
+    df: pd.DataFrame, col: str, hours: int = 3, now: pd.Timestamp | None = None
+) -> str:
+    """Cleanest upcoming block; only windows that have not started count."""
     k = hours * 2
-    if len(df) < k or df[col].isna().all():
+    now = now if now is not None else pd.Timestamp.now(tz="UTC")
+    future = df[df["window_start"] >= now].reset_index(drop=True)
+    if len(future) < k or future[col].isna().all():
         return "—"
-    roll = df[col].rolling(k).mean()
+    roll = future[col].rolling(k).mean()
     end_idx = int(roll.idxmin())
-    start = df.loc[end_idx - k + 1, "window_start"]
-    end = df.loc[end_idx, "window_start"] + pd.Timedelta(minutes=30)
+    start = future.loc[end_idx - k + 1, "window_start"]
+    end = future.loc[end_idx, "window_start"] + pd.Timedelta(minutes=30)
     return f"{start:%a %H:%M}–{end:%H:%M} UTC · ≈{roll.min():.0f} gCO₂/kWh"
 
 
@@ -96,13 +101,20 @@ def show() -> None:
         st.error(f"NESO API unreachable ({err}).")
         return
 
+    model_age_h = None
+    if model is not None:
+        issued_at = pd.Timestamp(model.attrs["issued_utc"].replace("Z", "+00:00"))
+        model_age_h = (now - issued_at).total_seconds() / 3600
+
     if region_id is None:
         if model is not None:
             fan_src = model.rename(columns={"start": "window_start"})
-            clean = cleanest_window(fan_src, "p50")
+            clean = cleanest_window(fan_src, "p50", now=now)
             src_label = "model median"
         else:
-            clean = cleanest_window(op.reset_index(drop=True), "forecast")
+            clean = "—"
+        if clean == "—":  # no model, or its fan has fully elapsed
+            clean = cleanest_window(op.reset_index(drop=True), "forecast", now=now)
             src_label = "operator forecast"
         with c2:
             st.markdown(
@@ -168,6 +180,12 @@ def show() -> None:
     if region_id is not None:
         title += " · operator forecast, not evaluated"
     common.section_card(title)
+    if model_age_h is not None and model_age_h > 36:
+        st.warning(
+            f"The model forecast is {model_age_h:.0f} hours old (the nightly "
+            "job has not published since). Treat the fan chart as stale; the "
+            "operator curve and actuals below are live."
+        )
     st.altair_chart(alt.layer(*layers).properties(height=340), width="stretch")
 
     chips = []
@@ -186,13 +204,16 @@ def show() -> None:
     if region_id is None and model is not None:
         st.caption(
             f"Model forecast issued {model.attrs['issued_utc']} "
-            f"({model.attrs['model']}). NESO's forward forecast (dashed) issued "
-            f"{issued_op}, shown for comparison. Values are attributed emissions "
-            "under NESO's methodology, not metered or marginal."
+            f"({model_age_h:.0f} h ago, {model.attrs['model']}). NESO's forward "
+            f"forecast (dashed) issued {issued_op}: it is fetched live, so it "
+            "reflects a much shorter lead time than the model forecast and the "
+            "two curves are not a like-for-like comparison. Values are "
+            "attributed emissions under NESO's methodology, not metered or "
+            "marginal."
         )
         st.caption(
             "Intensity typically swings a factor of two within a day, so "
-            "flexible load — EV charging, heating, batch compute — emits "
+            "flexible load (EV charging, heating, batch compute) emits "
             "less when timed into the cleanest windows. The band states how "
             "much confidence each timing call deserves."
         )

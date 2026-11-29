@@ -72,12 +72,21 @@
   trailing-window conformal calibration reach a sealed MAE of 28.1
   gCO#sub[2]/kWh, 35% below persistence, with 80.2% coverage at the nominal
   80% level. Archived weather forecasts are the main driver of this result:
-  they improve MAE by 42% in a matched ablation. Compared with operator
-  forecast vintages captured at the same issue times, the model is
-  statistically indistinguishable at horizons of 7 to 48 hours, and clearly
-  worse inside 6 hours. An automated capture and scoring pipeline continues
-  to accumulate comparison data unattended ahead of the second semester,
-  which will build a carbon-aware scheduler on top of these forecasts.
+  they improve MAE by 42% in a matched ablation. Against operator forecast
+  vintages captured at the same issue times (July to November 2026), the
+  model's error is 0.4% lower at 7 to 24 hours (p = 0.89) and 4.6% higher at
+  25 to 48 hours (p = 0.14 by Diebold-Mariano, 0.048 by block bootstrap);
+  pooled over 7 to 48 hours the gap is 2.4%, with a 95% interval of
+  −0.9% to +5.9%. The model is close to the operator at these
+  horizons, but this sample cannot yet establish equivalence within a 5%
+  margin, and inside 6 hours the operator is clearly better. In a replayed
+  overnight EV-charging decision on the sealed year, charging in the model's
+  cleanest three-hour window instead of at plug-in saves 0.85 kg of
+  attributed CO#sub[2]e per 21 kWh charge, 86% of what a perfect forecast
+  would save; a fixed 00:30 timer does as well on average. An automated
+  capture and scoring pipeline accumulates further comparison data
+  unattended; the second semester builds a carbon-aware scheduler on these
+  forecasts.
 ] else [
   #pending("abstract is written once the sealed 2025 evaluation lands")
 ]
@@ -102,16 +111,21 @@ their uncertainty is described honestly.
 The size of the opportunity can be read off the 2025 actuals used later in
 this report. On the median day the cleanest and dirtiest three-hour windows
 differ by 82 gCO#sub[2]/kWh, and the within-day peak-to-trough ratio exceeds
-two on 68% of days. A single 21 kWh overnight EV charge timed into the day's
-cleanest three hours instead of its dirtiest is therefore attributed about
-1.7 kg CO#sub[2]e less, the same arithmetic repeats every cycle for heat
-storage, deferrable compute and battery dispatch, and it compounds across
-fleets. These decisions are committed four to thirty-six hours ahead against
-a deadline: the car must be charged by morning whether or not a cleaner
-window arrives. A point forecast cannot price that risk; a calibrated band
-can, which is why the forecaster built here is probabilistic. The same
-forward view is what hourly carbon accounting needs when consumption is
-matched to clean supply hour by hour instead of annually.
+two on 68% of days. Moving a 21 kWh overnight EV charge from the day's
+dirtiest three hours to its cleanest is therefore worth about 1.7 kg of
+attributed CO#sub[2]e. That figure is a hindsight ceiling, since no driver
+charges in the worst window every night and no forecast finds the best one
+every time. @replay replays the decision as a user would face it: against
+charging at plug-in the forecast recovers 0.85 kg per charge, 86% of what
+hindsight allows, while against a fixed 00:30 timer it recovers nothing on
+average, because GB overnight intensity is already low. The same arithmetic
+repeats for heat storage, deferrable compute and battery dispatch. These
+decisions are committed four to thirty-six hours ahead against a deadline:
+the car must be charged by morning whether or not a cleaner window arrives.
+A point forecast cannot price that risk; a calibrated band can, which is why
+the forecaster built here is probabilistic. The same forward view is what
+hourly carbon accounting needs when consumption is matched to clean supply
+hour by hour instead of annually.
 
 The grid operator, NESO, publishes forecasts through its free Carbon
 Intensity API @neso2026api. Evaluating a new forecaster against the operator
@@ -150,8 +164,6 @@ and cannot be reconstructed.
   forecast issuance, weekly self-scoring and a daily health check run
   unattended on repository infrastructure, so the prospective comparison data
   keeps growing without manual work and is refreshed once before submission.
-  Collecting time-dependent evidence this way was a deliberate design choice
-  rather than a workaround.
 
 == Scope
 
@@ -196,8 +208,7 @@ Pinball loss is the standard proper score for quantiles @gneiting2007strictly.
 
 *The vintage problem.* The only systematic public archive of NESO forecast
 vintages is a community project @powell2023cift that captured forward curves
-every 30 minutes during parts of 2023, 2024 and 2026, with no coverage of
-2025. The gap is structural: forecasts that were never archived cannot be
+every 30 minutes during parts of 2023, 2024 and 2026, with no 2025 coverage. The gap is structural: forecasts that were never archived cannot be
 re-issued. The logging pipeline built here exists to close that gap going
 forward.
 
@@ -271,10 +282,10 @@ than imputed (@fig-gaps).
 
 Weather enters the models only as forecasts as they were issued, never as
 observations. Two Open-Meteo @zippenfenig2023openmeteo archives were checked
-variable by variable before any modelling:
+variable by variable before any modelling.
 
 #if data.weather_coverage != none [
-  the lead-stamped previous-run data (#raw("previous_day1") /
+  The lead-stamped previous-run data (#raw("previous_day1") /
   #raw("previous_day2")) is only populated from February-March 2024, which
   matches the known archiving start of the underlying model runs. The
   short-lead historical-forecast chain returns data much further back, but
@@ -448,6 +459,15 @@ The anchor that involves a learned model re-runs one pilot experiment, once,
 without any tuning. All genuine model development used validation windows
 inside the training years.
 
+The pilot predates this repository and its artifacts are kept outside it, so
+its numbers enter this report only through the reproduction above. The
+repository itself was assembled over a short span (first commit 2026-11-21),
+which timestamps alone cannot distinguish from development against the test
+year. Three mechanisms enforce the seal regardless: the scoring script
+refuses to run a second time and writes its output directory atomically,
+every validation window lies inside the training years, and the model anchor
+reproduces a result fixed before this codebase existed.
+
 // ============================================================================
 // 5. Results
 // ============================================================================
@@ -506,7 +526,7 @@ inside the training years.
     80% interval after trailing-window conformal calibration).],
   ) <tbl-sealed>
 
-  Several points are worth noting. Track B beats issue-time persistence by
+  Track B beats issue-time persistence by
   35.2% overall (28.05 against 43.31; block-bootstrap and HAC-DM p below
   10#super[-5]) and beats Track A by 24.3%, so the ablation result carries
   over to a Track A trained on seven years of data. Track B's error is also
@@ -549,40 +569,111 @@ shortly before delivery. It is reported for context and nothing else.
 
 *Part 2: archive vintages at matched issue times.* On 550 hourly captures
 from the community archive (July to November 2026, out of sample for models
-trained through 2024), Track B is statistically indistinguishable from the
-operator's true forward forecasts at longer horizons: 26.39 against 26.49
-(-0.4%, DM p = 0.89) at 7-24 h, and 27.70 against 26.47 (+4.6%, p = 0.14) at
-25-48 h. Inside 6 hours the operator is clearly better (+21.6%, p below
-10#super[-3]), which is expected for a system with near-real-time generation
-data. Track A without weather loses to the vintages at every horizon (+47%
-overall). The operator's accuracy on its 2023-24 archive months (MAE 18.2 /
-24.4 / 26.0 by bucket) is close to its accuracy on the 2026 window, which
-supports treating the comparison window as representative.
+trained through 2024), Track B comes close to the operator's true forward
+forecasts at the horizons that matter for day-ahead planning. Each bucket is
+reported with both tests and the bootstrap 95% interval of the MAE
+difference; the full table is in
+`results/exploratory/pooled_operator_test.json`. At 7-24 h Track B scores
+26.39 against the operator's 26.49 (−0.4%, DM and bootstrap p =
+0.89; n = 19,535). At 25-48 h it scores 27.70 against 26.47 (+4.6%; n =
+24,657), where the two tests disagree: DM p = 0.14, bootstrap p = 0.048,
+with the bootstrap interval of +0.3% to +9.4% pointing to a small real
+deficit. Pooled over 7-48 h the gap is +2.4% (DM p = 0.26, bootstrap p =
+0.16; n = 44,192), with an interval of −0.9% to +5.9%: close, but
+too wide to claim equivalence within a 5% margin from this sample. Over all
+horizons the operator is significantly better (+4.4%, DM p = 0.022), driven
+by the first six hours (+21.6%, p below 10#super[-3]), which is expected for
+a system with near-real-time generation data. Track A without weather loses
+to the vintages at every horizon (+47% overall). The operator's accuracy on
+its 2023-24 archive months (MAE 18.2 / 24.4 / 26.0 by bucket) is close to
+its accuracy on the 2026 window, which supports treating the comparison
+window as representative.
 
-*Part 3: the project's own logged vintages.* At the time of writing the
-logger had captured two forward curves and nothing had matured, so this part
-starts at zero by construction. What matters is the accumulation rate. At an
-hourly capture cadence and one nightly model forecast per day, roughly 5,000
-operator captures (about 0.5 million scored windows) and 200 model forecasts
-(about 19,000 windows) will have matured by June 2027, which is more than
-enough for bucket-level block inference. The pre-submission refresh rebuilds
-this section from whatever has accumulated by then.
+*Part 3: the project's own logged vintages.* The logger had run for eight
+days at this build, so this part is still small by construction: 52 operator
+captures and 566 matured matched windows, too few for block inference. This
+leg scores the deployed model's issued forecasts against the logged operator
+curves at matched issue times, so unlike the sealed evaluation it measures
+the deployed refit, and it is labelled that way wherever it appears. The projection
+must use the measured delivery rate rather than the designed cadence: the platform runs the hourly
+schedule best-effort and delivered 6.8 captures per day over the first 8.7
+days, 14% of the design, with 27 gaps over two hours recorded in the
+manifest. At the measured rate, about 1,500 captures (roughly 135,000 scored
+windows) and some 400 model forecasts will have matured by June 2027
+(`results/exploratory/capture_cadence.json`). That still supports
+bucket-level block inference, with coarser horizon resolution than the
+designed cadence would give. The pre-submission refresh rebuilds this
+section from whatever has accumulated by then.
 
 #if legs != none [] else [ #pending("operator legs (results/legs/legs.json)") ]
 
 == Continuous self-scoring
 
 #if live != none [
-  At the time of this build the pipeline had logged
+  As of the scoring run of #live.updated_utc the pipeline had logged
   #live.vintages.total_captures operator captures since
   #live.vintages.first_capture_utc and scored
-  #live.neso_fw48h.scored_windows matured forecast windows. These figures
-  update weekly without intervention. This section and the previous one are
-  the two that the pre-submission refresh regenerates; the sealed results
-  above do not change.
+  #live.neso_fw48h.scored_windows matured operator forecast windows. These
+  figures update weekly without intervention. This section and the previous
+  one are the two that the pre-submission refresh regenerates, from one
+  scoring run so their counts agree; the sealed results above do not change.
 ] else [
   #pending("prospective self-scoring summary")
 ]
+
+== A replayed user decision <replay>
+
+Everything in this subsection is a simulated replay of attributed emissions
+against published actuals. No user behaviour was observed and no metered or
+causal reduction is claimed. The per-night results are in
+`results/exploratory/decision_replay.json`.
+
+The decision: a car plugs in at 18:00 and needs a 21 kWh charge (three
+hours) complete by 08:00. The driver can start immediately, set a fixed
+timer for 00:30, or follow a forecast, which each evening picks the
+three-hour block with the lowest predicted mean. Every strategy is scored on
+what the intensity actually was. Over the 365 nights of the sealed year:
+
+#figure(
+  table(
+    columns: (auto, auto, auto),
+    align: (left, right, right),
+    table.header(
+      [strategy], [mean intensity, gCO#sub[2]/kWh], [saving vs plug-in, g/charge],
+    ),
+    [charge at plug-in], [154.3], [—],
+    [fixed 00:30 timer], [113.8], [850],
+    [model p50 pick], [114.0], [846],
+    [model p90 pick (cautious)], [113.4], [859],
+    [perfect hindsight], [107.5], [983],
+  ),
+  caption: [Overnight charging replay on the sealed year (simulation;
+    attributed emissions). Savings are grams of CO#sub[2]e per 21 kWh
+    charge.],
+) <tab-replay>
+
+Against charging at plug-in, the model recovers 846 g
+per charge, 86% of the 983 g a perfect forecast would recover, and its pick
+is dirtier than charging immediately on only 2.7% of nights. Against the
+fixed timer the model recovers nothing on average (−3 g with the
+median pick, +9 g with the cautious one): GB overnight intensity is reliably
+low, so a fixed timer already captures nearly all of the overnight
+opportunity, and even hindsight beats the timer by only 134 g. The picture
+is the same across plug-in times from 17:00 to 20:00 and deadlines of 07:00
+and 08:00.
+
+On the 2026 vintage window the replay can include the operator (56 nights
+with complete evening data, at matched issue times). The operator's forward
+curve picks better windows than the model: it recovers 835 g per charge
+against plug-in and 171 g against the timer, to the model's 696 g and 32 g,
+with hindsight allowing 945 g and 281 g. For this overnight decision the
+measurable value of forecasting lies against unscheduled charging; any
+forward curve, the operator's included, captures most of it, and this
+model's distinct contribution is the calibrated band rather than better
+window selection. Loads without the overnight regularity, such as daytime
+deferrable compute or heat-storage cycling, are where forecast-driven
+selection could beat a fixed rule; measuring that belongs to the second
+semester's scheduler evaluation.
 
 // ============================================================================
 // 6. The automated evaluation pipeline
@@ -595,15 +686,16 @@ rather than by hand. Five of them run unattended on repository
 infrastructure (GitHub Actions) and write versioned artifacts that both the
 application and this report read.
 
-- _vintage-logger_ (hourly, minutes 17 and 47) captures the operator's forward
+- _vintage-logger_ (scheduled hourly at :17 and :47) captures the operator's forward
   48-hour national curve, about 96 half-hour windows per capture, to a
   dedicated branch. A manifest records capture counts and any gaps, and gaps
   are permanent because vintages cannot be re-requested.
-- _nightly-forecast_ (03:07 UTC, second slot 04:37) issues the deployed
-  model's 48-hour
-  probabilistic forecast. It writes a stable JSON file plus a dated copy
-  that is never modified afterwards; the dated copies are the project's own
-  vintages and are scored as they mature.
+- _nightly-forecast_ (scheduled 03:07 UTC, second slot 04:37; in practice
+  the platform often delivers it hours later) issues the deployed model's
+  48-hour probabilistic forecast. The JSON is stamped with its true issue
+  time, so late delivery costs freshness, never protocol validity. It writes
+  a stable file plus a dated copy that is never modified afterwards; the
+  dated copies are the project's own vintages and are scored as they mature.
 - _self-scoring_ (weekly) recomputes, from scratch, the error of every
   matured logged forecast against published actuals, and folds closed months
   of the vintage log into parquet files. Because each run is a full
@@ -619,13 +711,14 @@ application and this report read.
   the deployed application, because the application host suspends apps by
   visit count, not repository activity.
 
-The platform's schedule delivery proved best-effort in the repository's
-first days: occurrences were dropped or ran hours late while manually
-started runs always ran, which is why every job carries two staggered
-schedule entries. All five jobs are idempotent or append-only, so a double
-fire is harmless, and whatever capture gaps remain are recorded in the
-manifest rather than hidden. The watchdog caught two such gaps in the first
-week, opened an issue for each and closed them on recovery.
+The platform's schedule delivery proved best-effort: occurrences are dropped
+or run hours late while manually started runs always run, which is why every
+job carries two staggered schedule entries. Even so, the first 8.7 days
+yielded 6.8 captures per day against the 48 designed, with 27 gaps over two
+hours. All five jobs are idempotent or append-only, so a double fire is
+harmless, and every capture gap is recorded in the manifest rather than
+hidden. The watchdog caught three such stalls in the first week, opened an
+issue for each and closed them on recovery.
 
 The alert path was also tested live on build day with a deliberately failed
 capture, a drill that opened a real issue, a recovery run that closed it,
@@ -653,8 +746,16 @@ self-scoring counters, with each section appearing once its underlying
 artifact exists in the repository. The model card states the data sources,
 licences, assumptions, limitations and the split between the evaluated and
 the deployed model. The deployed model is a refit of Track B on all data
-through the present; every number in this report comes from the
-sealed-evaluated models, and the report never cites the deployed one.
+through the present. Every headline number in this report comes from the
+sealed-evaluated models; the deployed refit appears only in the labelled
+Leg 3 and self-scoring sections. The nightly job recalibrates its interval
+offsets per issue from the trailing 30 days of its own matured, scored
+forecasts, the same design the sealed evaluation used; a horizon bucket
+keeps its static training-time offsets until at least 400 of its windows
+have matured, and each forecast JSON records which mode applied. The sealed
+coverage of 80.2% therefore belongs to the evaluated models, while the
+served refit's own coverage accrues in the self-scoring section as its
+forecasts mature.
 Free-tier hosting suspends apps that receive no visits, so the scheduled
 headless visit above doubles as the wake mechanism; an app that is asleep
 anyway wakes from a button in about thirty seconds.
@@ -680,14 +781,18 @@ anyway wakes from a button in about thirty seconds.
 
 = Discussion and limitations
 
-The research question gets a positive answer, with a boundary. A model built
-on open data can match the grid operator at 7-48 hour horizons, which are
-the horizons that matter for day-ahead load shifting. Those are the horizons
-at which an overnight charge, a heat-storage cycle or a deferrable batch job
-is committed, and the introduction's arithmetic, 82 gCO#sub[2]/kWh between
-the median day's cleanest and dirtiest three-hour windows, is the per-cycle
-stake. It cannot match the operator inside 6 hours, where near-real-time
-generation telemetry decides the outcome. The ablation locates the mechanism: forecast vintages, of wind
+The research question gets a qualified positive answer. On open data alone
+the model comes within a few percent of the grid operator at the horizons
+that matter for day-ahead load shifting: level at 7-24 hours
+(−0.4%, p = 0.89), about 5% behind at 25-48 hours, with the pooled
+7-48 hour gap at +2.4% and a 95% interval of −0.9% to +5.9%. That
+is close, but the present sample cannot certify equivalence within a 5%
+margin; another season of vintage data will tighten the interval, and the
+pipeline collects it unattended. Inside 6 hours the operator wins clearly,
+where near-real-time generation telemetry decides the outcome. The replay in
+@replay prices the practical stake: 846 g of attributed CO#sub[2]e per
+overnight charge against charging at plug-in, nothing against a fixed timer,
+with the 82 gCO#sub[2]/kWh median window gap as the hindsight ceiling. The ablation locates the mechanism: forecast vintages, of wind
 above all, carry most of the long-horizon signal. The two ablation deltas
 (-41.9% on the matched common window, -24.3% against a Track A trained on
 seven years) differ for an understandable reason: lag models improve with
@@ -700,8 +805,12 @@ quantile heads under-covered badly (0.50), and every static correction
 decayed when the regime shifted. Only recalibration from trailing matured
 errors, which the automated pipeline produces anyway, held nominal coverage
 over a full unseen year. The sealed coverage of 80.2% against a nominal 80%
-is in some ways the most important single number in the report: every
-scheduling decision taken on the band inherits exactly that reliability.
+is a per-window statement, and decisions that span several windows see less:
+on the sealed year all six half-hours of a three-hour block fall inside the
+band 70.0% of the time (60.6% for six-hour blocks), while a three-hour
+block's mean stays inside the band of means 81.6% of the time
+(`results/exploratory/joint_coverage.json`). Scheduling logic has to be
+built on the event it actually needs.
 
 Further limitations:
 
@@ -715,7 +824,12 @@ Further limitations:
   number is cited.
 - *Prospective sample size at submission.* Part 3 of the operator comparison
   starts near zero; its value lies in the accumulation that the pipeline
-  performs unattended, and the refresh updates only those sections.
+  performs unattended, and the refresh updates only those sections. The
+  projection uses the measured scheduler delivery (14% of the designed
+  cadence), which is itself a limitation of free repository infrastructure.
+- *Replayed, not observed.* The user-decision results are simulations on
+  historical actuals. No charging behaviour was observed, and the savings
+  are attributed emissions, not measured reductions.
 - *Revisable actuals.* The operator can revise published actuals. The
   cross-check bounds the effect at roughly 0.04% of windows.
 
@@ -753,7 +867,11 @@ the meantime, including a usefully sized Part 3 of the operator comparison.
 On the forecasting side, the obvious next steps are freshest-run weather
 features (removing the conservative lead-time margin), a horizon-switched
 blend of the two tracks, regional modelling if regional actuals are ever
-published, and interval methods that adapt faster to regime changes.
+published, and interval methods that adapt faster to regime changes. On the
+infrastructure side, an external schedule trigger would lift the capture
+cadence toward its design, and the scheduler evaluation should target loads
+where forecast-driven selection can beat a fixed rule, since the overnight
+EV case largely cannot.
 
 // ============================================================================
 // Appendix
@@ -766,6 +884,8 @@ published, and interval methods that adapt faster to regime changes.
 "src/gbcarbon/        neso.py vintage.py scoring.py watchdog.py
                      features.py train.py evaluate.py forecast.py
 scripts/             verify_weather_coverage.py cross_check_history.py
+                     pooled_operator_test.py decision_replay.py
+                     joint_coverage.py capture_cadence.py
                      build_community_vintages.py reproduce_anchors.py
                      eda.py ablation.py run_sealed_evaluation.py
                      score_operator_legs.py report_figures.py
@@ -785,11 +905,12 @@ report/              this document, its data file, figures, references")
   0.05, 127 leaves, minimum 100 samples per leaf, 90% row and column
   subsampling, seed 42), three quantile heads (0.1 / 0.5 / 0.9), and a
   trailing conformal window of 30 days with day-level updates. The
-  sealed-eval runs are Track A `#sealed.models.track_a.run` (trained
+  sealed-eval runs are Track A #raw(sealed.models.track_a.run) (trained
   2018-01-01 to 2024-12-29, two-hourly issues) and Track B
-  `#sealed.models.track_b.run` (trained 2024-04-01 to 2024-12-29, hourly
+  #raw(sealed.models.track_b.run) (trained 2024-04-01 to 2024-12-29, hourly
   issues). The deployed model is a tagged refit of Track B through the
-  present; the report does not cite it. Every run directory under `runs/`
+  present; it appears in this report only in the labelled Leg 3 and
+  self-scoring sections. Every run directory under `runs/`
   stores its full configuration, feature list, git hash and metrics as JSON.
 ]
 

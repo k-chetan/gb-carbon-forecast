@@ -1,10 +1,13 @@
 # While you are away
 
 Everything time-dependent runs by itself on GitHub Actions. The vintage
-logger saves NESO's forward 48 h forecast every hour at minute 17. The
-nightly job issues the model's own 48 h forecast at 03:07 UTC. Self-scoring
-runs every Sunday and re-scores whatever has matured, and a daily watchdog
-checks that captures and forecasts are fresh.
+logger is scheduled twice an hour (minutes 17 and 47) to save NESO's forward
+48 h forecast; GitHub delivers schedules best-effort, currently around 7
+captures a day, and every missed slot is recorded as a permanent gap. The
+nightly job issues the model's own 48 h forecast (scheduled 03:07 and 04:37
+UTC, often delivered later; the JSON carries its true issue time).
+Self-scoring runs every Sunday and re-scores whatever has matured, and a
+twice-daily watchdog checks that captures and forecasts are fresh.
 
 If something goes stale, the watchdog opens a GitHub issue called
 **PIPELINE STALE** on the repo. GitHub emails you about issues on your own

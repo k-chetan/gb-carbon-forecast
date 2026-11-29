@@ -90,7 +90,8 @@ def status_pill() -> str:
     live = common.load_json("results/prospective_summary.json")
     model = common.load_json("forecasts/latest.json")
     left = (
-        f"vintage log · {live['vintages']['total_captures']:,} captures"
+        f"vintage log · {live['vintages']['total_captures']:,} captures "
+        "at last weekly scoring"
         if live
         else "vintage logger live"
     )

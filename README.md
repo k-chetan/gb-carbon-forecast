@@ -52,8 +52,8 @@ Everything scheduled runs in GitHub Actions and writes versioned files into the 
 
 All of this runs unattended on GitHub Actions:
 
-- **vintage-logger** (hourly, minute 17): saves NESO's forward 48 h forecast to the `vintage-log` branch. A missed hour is a permanent gap (vintages can't be backfilled) and gets recorded in `vintages/manifest.json`.
-- **nightly-forecast** (03:07 UTC): issues the deployed model's 48 h forecast, writing `forecasts/latest.json` plus a dated copy under `forecasts/history/`.
+- **vintage-logger** (scheduled twice hourly, minutes 17 and 47): saves NESO's forward 48 h forecast to the `vintage-log` branch. GitHub delivers schedules best-effort, currently around 7 captures a day; a missed slot is a permanent gap (vintages can't be backfilled) and gets recorded in `vintages/manifest.json`.
+- **nightly-forecast** (scheduled 03:07 and 04:37 UTC, often delivered hours late): issues the deployed model's 48 h forecast, stamped with its true issue time, writing `forecasts/latest.json` plus a dated copy under `forecasts/history/`. Intervals are recalibrated per issue from the trailing 30 days of matured scored forecasts, seeded by the training-time offsets until enough mature.
 - **watchdog** (daily): opens or updates a **PIPELINE STALE** issue if the last capture is over 6 h old or the last forecast over 48 h old, closes it on recovery, and pushes a keepalive commit if captures ever stop for 7 days (GitHub disables crons after 60 days of repo inactivity).
 - **self-scoring** (weekly, Sun): re-scores every matured logged forecast against published actuals from scratch and compacts closed months of the vintage log to parquet. Results go to `results/`.
 - **ci** (push/PR): ruff + pytest.
