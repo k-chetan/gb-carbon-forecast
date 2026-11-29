@@ -1,5 +1,5 @@
 {
-  "computed_utc": "2026-11-21T11:59Z",
+  "computed_utc": "2026-11-29T05:39Z",
   "leg2": {
     "leg": "leg2_community_archive",
     "n_captures": 550,
@@ -127,26 +127,30 @@
   ],
   "leg3": {
     "leg": "leg3_own_logged_fw48h",
-    "n_captures": 2,
+    "n_captures": 52,
     "capture_span": [
       "2026-11-21T10:05Z",
-      "2026-11-21T10:11Z"
+      "2026-11-29T02:14Z"
     ],
+    "model_source": "deployed refit's issued forecasts (forecasts/history/)",
     "comparisons": [
       {
-        "model": "track_a",
-        "n": 0,
-        "note": "nothing matured yet"
-      },
-      {
-        "model": "track_b",
-        "n": 0,
-        "note": "nothing matured yet"
+        "model": "deployed",
+        "rows": [
+          {
+            "comparison": "deployed_vs_operator_vintage",
+            "bucket": "overall",
+            "n": 566,
+            "mae_a": 28.15,
+            "mae_b": 41.14,
+            "note": "n too small for block inference yet"
+          }
+        ]
       }
     ]
   },
   "labels": {
     "leg2": "archive vintages at matched issue times, 2026-07 onward; out-of-sample for models trained through 2024; no 2025 archive",
-    "leg3": "own hourly fw48h log: the only fully clean 48 h comparison; tiny n at build time, matures unattended"
+    "leg3": "own hourly fw48h log vs the deployed refit's issued forecasts at matched issue times; the sample starts near zero and grows as the logger runs"
   }
 }

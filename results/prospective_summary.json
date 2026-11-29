@@ -1,36 +1,38 @@
 {
   "model_forecasts": {
     "coverage80_by_bucket": {
-      "01_06h": 1.0,
-      "07_24h": 1.0
+      "01_06h": 0.682,
+      "07_24h": 0.469,
+      "25_48h": 0.46
     },
     "mae_by_bucket": {
-      "01_06h": 18.26,
-      "07_24h": 13.43
+      "01_06h": 18.99,
+      "07_24h": 29.32,
+      "25_48h": 29.39
     },
-    "n_forecasts": 3,
-    "overall_mae": 15.38,
-    "scored_windows": 57,
+    "n_forecasts": 16,
+    "overall_mae": 27.91,
+    "scored_windows": 1375,
     "status": "live"
   },
   "neso_fw48h": {
     "mae_by_bucket": {
-      "01_06h": 15.18,
-      "07_24h": 16.86,
-      "25_48h": 12.5
+      "01_06h": 21.03,
+      "07_24h": 36.0,
+      "25_48h": 47.76
     },
     "n_by_bucket": {
-      "01_06h": 131,
-      "07_24h": 220,
-      "25_48h": 4
+      "01_06h": 611,
+      "07_24h": 1703,
+      "25_48h": 1933
     },
-    "overall_mae": 16.19,
-    "scored_windows": 355
+    "overall_mae": 39.2,
+    "scored_windows": 4247
   },
-  "updated_utc": "2026-11-22T11:57Z",
+  "updated_utc": "2026-11-29T05:40Z",
   "vintages": {
     "first_capture_utc": "2026-11-21T10:05Z",
-    "last_capture_utc": "2026-11-22T08:52Z",
-    "total_captures": 12
+    "last_capture_utc": "2026-11-29T02:14Z",
+    "total_captures": 52
   }
 }
