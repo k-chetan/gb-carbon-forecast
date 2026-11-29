@@ -112,6 +112,8 @@ def show() -> None:
             clean = cleanest_window(fan_src, "p50", now=now)
             src_label = "model median"
         else:
+            clean = "—"
+        if clean == "—":  # no model, or its fan has fully elapsed
             clean = cleanest_window(op.reset_index(drop=True), "forecast", now=now)
             src_label = "operator forecast"
         with c2:
@@ -203,7 +205,7 @@ def show() -> None:
         st.caption(
             f"Model forecast issued {model.attrs['issued_utc']} "
             f"({model_age_h:.0f} h ago, {model.attrs['model']}). NESO's forward "
-            f"forecast (dashed) issued {issued_op} — it is fetched live, so it "
+            f"forecast (dashed) issued {issued_op}: it is fetched live, so it "
             "reflects a much shorter lead time than the model forecast and the "
             "two curves are not a like-for-like comparison. Values are "
             "attributed emissions under NESO's methodology, not metered or "
@@ -211,7 +213,7 @@ def show() -> None:
         )
         st.caption(
             "Intensity typically swings a factor of two within a day, so "
-            "flexible load — EV charging, heating, batch compute — emits "
+            "flexible load (EV charging, heating, batch compute) emits "
             "less when timed into the cleanest windows. The band states how "
             "much confidence each timing call deserves."
         )
