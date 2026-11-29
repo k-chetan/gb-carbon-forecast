@@ -28,7 +28,11 @@ def main() -> int:
         page = browser.new_page(viewport={"width": 1280, "height": 1400})
         page.goto(URL, wait_until="networkidle", timeout=120_000)
         page.wait_for_timeout(15_000)  # let Streamlit hydrate and charts render
-        page.screenshot(path=str(OUT), full_page=False)
+        # clip below the chart captions: the page's lower band is empty and
+        # the host pins floating badges to the viewport bottom corner
+        page.screenshot(
+            path=str(OUT), full_page=False, clip={"x": 0, "y": 0, "width": 1280, "height": 980}
+        )
         browser.close()
     print(f"screenshot -> {OUT}")
     return 0

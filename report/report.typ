@@ -208,8 +208,7 @@ Pinball loss is the standard proper score for quantiles @gneiting2007strictly.
 
 *The vintage problem.* The only systematic public archive of NESO forecast
 vintages is a community project @powell2023cift that captured forward curves
-every 30 minutes during parts of 2023, 2024 and 2026, with no coverage of
-2025. The gap is structural: forecasts that were never archived cannot be
+every 30 minutes during parts of 2023, 2024 and 2026, with no 2025 coverage. The gap is structural: forecasts that were never archived cannot be
 re-issued. The logging pipeline built here exists to close that gap going
 forward.
 
@@ -283,10 +282,10 @@ than imputed (@fig-gaps).
 
 Weather enters the models only as forecasts as they were issued, never as
 observations. Two Open-Meteo @zippenfenig2023openmeteo archives were checked
-variable by variable before any modelling:
+variable by variable before any modelling.
 
 #if data.weather_coverage != none [
-  the lead-stamped previous-run data (#raw("previous_day1") /
+  The lead-stamped previous-run data (#raw("previous_day1") /
   #raw("previous_day2")) is only populated from February-March 2024, which
   matches the known archiving start of the underlying model runs. The
   short-lead historical-forecast chain returns data much further back, but
