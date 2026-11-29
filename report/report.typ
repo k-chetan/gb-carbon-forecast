@@ -808,7 +808,7 @@ over a full unseen year. The sealed coverage of 80.2% against a nominal 80%
 is a per-window statement, and decisions that span several windows see less:
 on the sealed year all six half-hours of a three-hour block fall inside the
 band 70.0% of the time (60.6% for six-hour blocks), while a three-hour
-block's mean stays inside the band of means 81.6% of the time
+block's mean stays inside the band of means 81.5% of the time
 (`results/exploratory/joint_coverage.json`). Scheduling logic has to be
 built on the event it actually needs.
 
