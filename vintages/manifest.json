@@ -185,10 +185,15 @@
       "after": "2026-12-02T11:20Z",
       "before": "2026-12-02T17:33Z",
       "hours": 6.2
+    },
+    {
+      "after": "2026-12-02T17:33Z",
+      "before": "2026-12-03T13:52Z",
+      "hours": 20.3
     }
   ],
-  "last_capture_utc": "2026-12-02T17:33Z",
+  "last_capture_utc": "2026-12-03T13:52Z",
   "last_rows": 96,
   "note": "Gaps are permanent: past vintages cannot be backfilled.",
-  "total_captures": 66
+  "total_captures": 67
 }
