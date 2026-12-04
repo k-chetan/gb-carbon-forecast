@@ -412,7 +412,7 @@ pres.addSection({ title: "Live system" });
   s.addText("The live instrument", { placeholder: "kicker" });
   s.addText("It evaluates itself while nobody watches", { placeholder: "title" });
   const jobs = [
-    ["Hourly schedule", "captures the operator's forward curve, the vintages nobody else keeps; the platform delivers ~7 of 48 slots a day and every gap is recorded, never backfilled"],
+    ["Hourly schedule", "captures the operator's forward curve, the vintages nobody else keeps; the platform delivers ~5 of 48 slots a day and every gap is recorded, never backfilled"],
     ["Nightly", "issues the 48 h probabilistic forecast, stamped with its true issue time; every copy archived, never edited"],
     ["Weekly", "re-scores every matured forecast from scratch, so a missed week heals itself"],
     ["Twice-daily watchdog", "opens a repository issue when anything goes stale, closes it on recovery; it caught three real stalls in week one"],
@@ -425,11 +425,11 @@ pres.addSection({ title: "Live system" });
     s.addText(b, { x: x + 0.22, y: y + 0.54, w: 5.5, h: 1.0, fontSize: 12.5, color: H.dk1, margin: 0, isTextBox: true, valign: "top" });
   });
   s.addText(
-    "Infrastructure cost: £0. Repository automation and free hosting, no secrets anywhere. At the measured cadence the archive still reaches ~1,500 captures (~135,000 scored windows) by June 2027, enough for bucket-level inference.",
+    "Infrastructure cost: £0. Repository automation and free hosting, no secrets anywhere. At the measured cadence the archive still reaches ~1,200 captures (~106,000 scored windows) by June 2027, enough for bucket-level inference.",
     { x: 0.6, y: 5.85, w: 12.1, h: 0.8, fontSize: 14, color: H.dk1, margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,
-    "And it runs itself: vintage capture on an hourly schedule, a nightly probabilistic forecast, weekly self-scoring, and a watchdog that emails me when anything stalls. It also fails honestly. GitHub delivers about one in seven of the scheduled captures, every gap is recorded permanently, and the watchdog caught three real stalls in the first week and recorded the recoveries. Even at that measured rate the archive reaches about fifteen hundred captures by June, which is enough for the statistics I need. Infrastructure cost: zero. (25 seconds)");
+    "And it runs itself: vintage capture on an hourly schedule, a nightly probabilistic forecast, weekly self-scoring, and a watchdog that emails me when anything stalls. It also fails honestly. GitHub delivers about one in nine of the scheduled captures, every gap is recorded permanently, and the watchdog caught three real stalls in the first week and recorded the recoveries. Even at that measured rate the archive reaches about twelve hundred captures by June, which is enough for the statistics I need. Infrastructure cost: zero. (25 seconds)");
 }
 
 // ---------------------------------------------------------------- slide 11

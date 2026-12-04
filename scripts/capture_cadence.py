@@ -49,6 +49,7 @@ def main() -> int:
             "entries per hour)."
         ),
         "window": [str(first), str(last)],
+        "days_measured": round(days, 1),
         "captures": captures,
         "captures_per_day_measured": round(per_day, 1),
         "designed_captures_per_day": 48,
@@ -58,6 +59,9 @@ def main() -> int:
         "projected_captures_by_2027_06_30": int(projected),
         "projected_scored_windows_by_2027_06_30": int(projected * 90),
         "model_forecasts_per_day_measured": round(forecasts / f_days, 2),
+        "projected_model_forecasts_by_2027_06_30": int(
+            forecasts + (forecasts / f_days) * remaining
+        ),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2) + "\n")

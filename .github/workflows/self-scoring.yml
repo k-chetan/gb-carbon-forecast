@@ -36,6 +36,11 @@ jobs:
           PYTHONPATH: src
         run: uv run python -m gbcarbon.scoring --vintages ../vintage/vintages --results results
 
+      - name: Re-measure capture cadence
+        env:
+          PYTHONPATH: src
+        run: uv run python scripts/capture_cadence.py --manifest ../vintage/vintages/manifest.json
+
       - name: Push vintage compaction
         run: |
           cd ../vintage

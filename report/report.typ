@@ -7,6 +7,20 @@
 #let legs = data.legs
 #let live = data.live
 #let anchors = data.anchors
+#let cadence = data.cadence
+
+// 1234567 -> "1,234,567"; projections are printed rounded, via approx
+#let thousands(n) = {
+  let s = str(int(calc.round(n)))
+  let out = ""
+  let i = s.len()
+  while i > 3 {
+    out = "," + s.slice(i - 3, i) + out
+    i = i - 3
+  }
+  s.slice(0, i) + out
+}
+#let approx(n, step) = thousands(calc.round(n / step) * step)
 
 #set page(paper: "a4", margin: (x: 2.4cm, y: 2.6cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 10.5pt)
@@ -589,21 +603,32 @@ its 2023-24 archive months (MAE 18.2 / 24.4 / 26.0 by bucket) is close to
 its accuracy on the 2026 window, which supports treating the comparison
 window as representative.
 
-*Part 3: the project's own logged vintages.* The logger had run for two
-weeks at this build, so this part is still small by construction: 71 operator
-captures and 630 matured matched windows, too few for block inference. This
-leg scores the deployed model's issued forecasts against the logged operator
-curves at matched issue times, so unlike the sealed evaluation it measures
-the deployed refit, and it is labelled that way wherever it appears. The projection
-must use the measured delivery rate rather than the designed cadence: the platform runs the hourly
-schedule best-effort and delivered 6.8 captures per day over the first 8.7
-days, 14% of the design, with 27 gaps over two hours recorded in the
-manifest. At the measured rate, about 1,500 captures (roughly 135,000 scored
-windows) and some 400 model forecasts will have matured by June 2027
-(`results/exploratory/capture_cadence.json`). That still supports
-bucket-level block inference, with coarser horizon resolution than the
-designed cadence would give. The pre-submission refresh rebuilds this
-section from whatever has accumulated by then.
+#if cadence != none and legs != none [
+  *Part 3: the project's own logged vintages.* The logger had run for
+  #cadence.days_measured days at this build, so this part is still small by
+  construction: #legs.leg3.n_captures operator captures and
+  #legs.leg3.comparisons.at(0).rows.at(0).n matured matched windows, too few
+  for block inference. This leg scores the deployed model's issued forecasts
+  against the logged operator curves at matched issue times, so unlike the
+  sealed evaluation it measures the deployed refit, and it is labelled that
+  way wherever it appears. The projection must use the measured delivery
+  rate rather than the designed cadence: the platform runs the hourly
+  schedule best-effort and has delivered #cadence.captures_per_day_measured
+  captures per day, #{ str(int(calc.round(cadence.delivery_ratio * 100))) }%
+  of the design, with #cadence.gaps_over_2h gaps over two hours recorded in
+  the manifest. At the measured rate, about
+  #approx(cadence.projected_captures_by_2027_06_30, 50) captures (roughly
+  #approx(cadence.projected_scored_windows_by_2027_06_30, 1000) scored
+  windows) and some
+  #approx(cadence.projected_model_forecasts_by_2027_06_30, 10) model
+  forecasts will have matured by June 2027
+  (`results/exploratory/capture_cadence.json`). That still supports
+  bucket-level block inference, with coarser horizon resolution than the
+  designed cadence would give. Capture and scoring run unattended on the
+  repository's scheduled jobs; these cadence figures are recomputed by the
+  weekly self-scoring job and again at the pre-submission refresh, which
+  rebuilds this section from whatever has accumulated by then.
+] else [ #pending("capture cadence (results/exploratory/capture_cadence.json)") ]
 
 #if legs != none [] else [ #pending("operator legs (results/legs/legs.json)") ]
 
@@ -713,9 +738,11 @@ application and this report read.
 
 The platform's schedule delivery proved best-effort: occurrences are dropped
 or run hours late while manually started runs always run, which is why every
-job carries two staggered schedule entries. Even so, the first 8.7 days
-yielded 6.8 captures per day against the 48 designed, with 27 gaps over two
-hours. All five jobs are idempotent or append-only, so a double fire is
+job carries two staggered schedule entries. #if cadence != none [Even so,
+the #cadence.days_measured days measured so far have yielded
+#cadence.captures_per_day_measured captures per day against the 48 designed,
+with #cadence.gaps_over_2h gaps over two hours. ]
+All five jobs are idempotent or append-only, so a double fire is
 harmless, and every capture gap is recorded in the manifest rather than
 hidden. The watchdog caught three such stalls in the first week, opened an
 issue for each and closed them on recovery.
@@ -825,7 +852,8 @@ Further limitations:
 - *Prospective sample size at submission.* Part 3 of the operator comparison
   starts near zero; its value lies in the accumulation that the pipeline
   performs unattended, and the refresh updates only those sections. The
-  projection uses the measured scheduler delivery (14% of the designed
+  projection uses the measured scheduler delivery
+  (#{ str(int(calc.round(cadence.delivery_ratio * 100))) }% of the designed
   cadence), which is itself a limitation of free repository infrastructure.
 - *Replayed, not observed.* The user-decision results are simulations on
   historical actuals. No charging behaviour was observed, and the savings
@@ -913,12 +941,6 @@ report/              this document, its data file, figures, references")
   self-scoring sections. Every run directory under `runs/`
   stores its full configuration, feature list, git hash and metrics as JSON.
 ]
-
-#heading(numbering: none)[Appendix C: decisions log]
-
-The repository file `docs/decisions.md` records the material decisions and
-the deviations from the product requirements and design references, one line
-each, dated.
 
 #pagebreak()
 #bibliography("refs.bib", style: "apa", title: "References")

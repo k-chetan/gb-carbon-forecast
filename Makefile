@@ -41,5 +41,7 @@ refresh:
 	PYTHONPATH=src uv run python -m gbcarbon.scoring --vintages .vintage-ro/vintages --results results
 	PYTHONPATH=src uv run python scripts/score_operator_legs.py \
 		--run-a $(RUN_A) --run-b $(RUN_B) --own-vintages .vintage-ro/vintages
+	PYTHONPATH=src uv run python scripts/capture_cadence.py \
+		--manifest .vintage-ro/vintages/manifest.json
 	git worktree remove --force .vintage-ro
 	$(MAKE) report
