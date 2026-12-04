@@ -113,7 +113,7 @@ pres.addSection({ title: "Opening" });
     { x: 0.9, y: 4.05, w: 10.6, h: 0.9, fontSize: 18, color: "DCE8E2", margin: 0, isTextBox: true, valign: "top" }
   );
   s.addText(
-    "Chetan Kumar · M.Tech AI & DSE, IIT Patna · November 2026      gb-carbon-forecast-go.streamlit.app",
+    "Chetan Kumar · M.Tech AI & DSE, IIT Patna · December 2026      gb-carbon-forecast-go.streamlit.app",
     { x: 0.9, y: 6.6, w: 11.5, h: 0.4, fontSize: 13, color: "AFC8BC", margin: 0, isTextBox: true, valign: "top" }
   );
   note(s,

@@ -1,5 +1,5 @@
 {
-  "computed_utc": "2026-11-29T05:39Z",
+  "computed_utc": "2026-12-04T19:12Z",
   "leg2": {
     "leg": "leg2_community_archive",
     "n_captures": 550,
@@ -127,10 +127,10 @@
   ],
   "leg3": {
     "leg": "leg3_own_logged_fw48h",
-    "n_captures": 52,
+    "n_captures": 71,
     "capture_span": [
       "2026-11-21T10:05Z",
-      "2026-11-29T02:14Z"
+      "2026-12-04T17:27Z"
     ],
     "model_source": "deployed refit's issued forecasts (forecasts/history/)",
     "comparisons": [
@@ -140,9 +140,9 @@
           {
             "comparison": "deployed_vs_operator_vintage",
             "bucket": "overall",
-            "n": 566,
+            "n": 630,
             "mae_a": 28.15,
-            "mae_b": 41.14,
+            "mae_b": 40.21,
             "note": "n too small for block inference yet"
           }
         ]

@@ -42,7 +42,7 @@
     M.Tech AI & DSE\
     IIT Patna\
     Supervisor: Shubham Singh\
-    29 November 2026
+    5 December 2026
   ]
   #v(1.6cm)
   #text(size: 10pt, fill: rgb("#52514e"))[
@@ -589,9 +589,9 @@ its 2023-24 archive months (MAE 18.2 / 24.4 / 26.0 by bucket) is close to
 its accuracy on the 2026 window, which supports treating the comparison
 window as representative.
 
-*Part 3: the project's own logged vintages.* The logger had run for eight
-days at this build, so this part is still small by construction: 52 operator
-captures and 566 matured matched windows, too few for block inference. This
+*Part 3: the project's own logged vintages.* The logger had run for two
+weeks at this build, so this part is still small by construction: 71 operator
+captures and 630 matured matched windows, too few for block inference. This
 leg scores the deployed model's issued forecasts against the logged operator
 curves at matched issue times, so unlike the sealed evaluation it measures
 the deployed refit, and it is labelled that way wherever it appears. The projection
