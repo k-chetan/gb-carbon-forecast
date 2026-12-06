@@ -1,19 +1,19 @@
 {
-  "computed_utc": "2026-12-06T12:35Z",
+  "computed_utc": "2026-12-06T14:19Z",
   "note": "Exploratory. Measured scheduler delivery, not the designed cadence. The designed cadence is 48 captures/day (two cron entries per hour).",
   "window": [
     "2026-11-21 10:05:00+00:00",
-    "2026-12-06 12:10:00+00:00"
+    "2026-12-06 13:58:00+00:00"
   ],
-  "days_measured": 15.1,
-  "captures": 82,
-  "captures_per_day_measured": 5.4,
+  "days_measured": 15.2,
+  "captures": 83,
+  "captures_per_day_measured": 5.5,
   "designed_captures_per_day": 48,
-  "delivery_ratio": 0.113,
+  "delivery_ratio": 0.114,
   "gaps_over_2h": 51,
   "gap_hours_total": 328.6,
-  "projected_captures_by_2027_06_30": 1198,
-  "projected_scored_windows_by_2027_06_30": 107900,
-  "model_forecasts_per_day_measured": 1.93,
-  "projected_model_forecasts_by_2027_06_30": 426
+  "projected_captures_by_2027_06_30": 1207,
+  "projected_scored_windows_by_2027_06_30": 108676,
+  "model_forecasts_per_day_measured": 1.99,
+  "projected_model_forecasts_by_2027_06_30": 438
 }
