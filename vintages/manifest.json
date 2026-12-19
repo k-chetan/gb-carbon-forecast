@@ -442,8 +442,8 @@
       "hours": 3.0
     }
   ],
-  "last_capture_utc": "2026-12-19T01:24Z",
-  "last_rows": 34,
+  "last_capture_utc": "2026-12-19T01:42Z",
+  "last_rows": 33,
   "note": "Gaps are permanent: past vintages cannot be backfilled.",
-  "total_captures": 138
+  "total_captures": 139
 }
