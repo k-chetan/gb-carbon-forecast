@@ -64,7 +64,7 @@ All of this runs unattended on GitHub Actions:
 
 ## Live app
 
-👉 **[gb-carbon-forecast-go.streamlit.app](https://gb-carbon-forecast-go.streamlit.app/)** — free-tier apps sleep when idle; the wake button takes ~30 s.
+👉 **[gb-carbon-forecast-go.streamlit.app](https://gb-carbon-forecast-go.streamlit.app/)** (free-tier apps sleep when idle; the wake button takes ~30 s)
 
 ## Quick start
 
@@ -93,8 +93,8 @@ This refetches the vintage log, recomputes the weekly scoring summary and the pr
 
 **Data sources:**
 
-- [NESO Carbon Intensity API](https://carbonintensity.org.uk/) — © National Energy System Operator, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [Open-Meteo](https://open-meteo.com/) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), non-commercial tier
-- [carbon-intensity-forecast-tracking](https://github.com/nmpowell/carbon-intensity-forecast-tracking) (Nick Powell, MIT) — community archive of NESO forecast vintages, used in one part of the operator comparison
+- [NESO Carbon Intensity API](https://carbonintensity.org.uk/): © National Energy System Operator, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Open-Meteo](https://open-meteo.com/): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), non-commercial tier
+- [carbon-intensity-forecast-tracking](https://github.com/nmpowell/carbon-intensity-forecast-tracking) (Nick Powell, MIT): community archive of NESO forecast vintages, used in one part of the operator comparison
 
 > *Disclaimer: this is an independent research project and is not affiliated with NESO or Open-Meteo.*
