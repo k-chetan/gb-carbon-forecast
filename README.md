@@ -14,6 +14,10 @@ This project forecasts the carbon intensity (gCO₂/kWh) of the GB national grid
 
 A forecast may only use information that was available at the time it was issued. Weather enters as archived *forecasts* (what a forecaster would have had), never as observations. Comparing against the operator is done carefully: NESO's stored forecast series is revised until shortly before delivery, so it is not a valid 48-hour baseline. Proper comparisons need forecast *vintages*, and because those mostly don't exist for past years, an hourly job here has been capturing NESO's forward forecast since day one. The comparison data grows on its own.
 
+## Why this matters
+
+Corporate carbon reporting is moving toward hourly matching of clean supply to demand, which creates demand for forward-looking hourly decisions and for independent assurance of the hourly numbers companies buy. This project builds both halves: calibrated uncertainty bands that let a scheduler state its confidence, and a tamper-evident vintage archive that records what any forecaster claimed at issue time versus what happened. The longer-term aim is a carbon-aware scheduler for flexible loads that reports its savings in money and carbon per week, verified by the same audit machinery (see [docs/product-case.md](docs/product-case.md)).
+
 ## Architecture
 
 ```mermaid

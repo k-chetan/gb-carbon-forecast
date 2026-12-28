@@ -39,3 +39,11 @@ log. Rationale: regional vintages, like national ones, can never be
 backfilled, and semester 2 may want a regional or mix-aware scheduler. The
 regional leg is failure-isolated so it can never block the national capture,
 which the semester 1 results depend on. Cost: about 28 KB per capture.
+
+## 2026-12-28: commercial framing fixed for semester 2 deliverables
+
+docs/product-case.md now holds the product framing: the wedge is calibrated,
+independently verified scheduling decisions, demonstrated through one
+flexible-load vertical reporting money and carbon saved per week. The final
+report, slides and README take this framing into account when generated.
+The README gained a short "Why this matters" section pointing to it.
