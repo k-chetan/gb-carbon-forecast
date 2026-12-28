@@ -29,3 +29,13 @@ Material decisions and deviations from the PRD / UI canvas, dated.
 - 2026-11-29: Operator-comparison claims are stated per bucket with both test p-values and the bootstrap 95% CI of the MAE difference; a pooled 7-48 h test backs any pooled statement (results/exploratory/pooled_operator_test.json). The EV use case is reported from a decision replay against both charge-on-plug-in and a fixed-timer baseline (results/exploratory/decision_replay.json), with the hindsight ceiling labelled as such.
 - 2026-11-29: The Streamlit host re-reads app.py on each run but keeps imported modules cached for the life of the process, so the post-merge deploy served new app.py text with the old views/ code until a restart. app.py now drops first-party modules (views, gbcarbon) from the module cache at the top of each run; third-party imports stay cached, so the per-run cost is a few small files.
 - 2026-12-05: the capture-cadence statistics were a one-off manual measurement (first-week numbers hard-coded in the report prose, which had already drifted). capture_cadence.py now runs inside make refresh and inside the weekly self-scoring job, and the report reads every cadence figure from the artifact, so the monitoring and Part 3 numbers always describe whatever has accumulated. Data capture itself was already unattended on the scheduled jobs.
+
+## 2026-12-28: regional forward curve captured alongside the national one
+
+The logger now also saves the regional forward 48 h curve (every region the
+API reports, with its forecast generation mix) as verbatim gzipped JSON under
+vintages/regional/ on the vintage-log branch, with its own manifest and gap
+log. Rationale: regional vintages, like national ones, can never be
+backfilled, and semester 2 may want a regional or mix-aware scheduler. The
+regional leg is failure-isolated so it can never block the national capture,
+which the semester 1 results depend on. Cost: about 28 KB per capture.

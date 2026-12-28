@@ -6,6 +6,11 @@ refreshes ``vintages/manifest.json``. A capture is a point-in-time snapshot:
 a missed hour is a permanent gap, recorded in the manifest, because past
 vintages cannot be re-requested from the API.
 
+Each run also saves the regional forward curve (every region the API
+reports, with its forecast generation mix) verbatim and gzipped to
+``vintages/regional/daily/``, with its own manifest. The regional leg
+never fails the national capture.
+
 Standard library only; run as ``PYTHONPATH=src python -m gbcarbon.vintage``.
 """
 
@@ -13,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import os
 import sys
@@ -44,6 +50,27 @@ def write_capture(
                     forecast if forecast is not None else "",
                 ]
             )
+    return path
+
+
+def write_regional_capture(
+    out_dir: Path, capture_utc: str, payload: list[dict]
+) -> Path:
+    """Verbatim regional response, gzipped, one file per capture.
+
+    Stored raw (intensity and generation mix per region) so the vintage
+    preserves exactly what the API said at issue time; parsing is deferred
+    to whatever consumes it later.
+    """
+    daily = out_dir / "daily"
+    daily.mkdir(parents=True, exist_ok=True)
+    path = daily / (capture_utc.replace(":", "") + ".json.gz")
+    with gzip.open(path, "wt", encoding="utf-8") as handle:
+        json.dump(
+            {"capture_utc": capture_utc, "data": payload},
+            handle,
+            separators=(",", ":"),
+        )
     return path
 
 
@@ -100,6 +127,24 @@ def main(argv: list[str] | None = None) -> int:
         f"captured {len(rows)} windows at {capture_utc} -> {path.name} "
         f"(total captures: {manifest['total_captures']})"
     )
+
+    try:
+        regional = neso.regional_fw48h(capture_utc)
+    except Exception as exc:  # the national capture must not fail on the regional leg
+        print(f"regional capture failed: {exc}", file=sys.stderr)
+    else:
+        if regional:
+            regional_dir = out_dir / "regional"
+            regional_path = write_regional_capture(regional_dir, capture_utc, regional)
+            regional_manifest = update_manifest(
+                regional_dir, capture_utc, len(regional)
+            )
+            print(
+                f"regional: {len(regional)} windows -> {regional_path.name} "
+                f"(total captures: {regional_manifest['total_captures']})"
+            )
+        else:
+            print("regional capture skipped: API returned no windows", file=sys.stderr)
     return 0
 
 

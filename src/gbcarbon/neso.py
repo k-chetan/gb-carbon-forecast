@@ -1,6 +1,7 @@
 """Minimal client for the NESO Carbon Intensity API.
 
-Keyless, national endpoints only (https://api.carbonintensity.org.uk).
+Keyless endpoints of https://api.carbonintensity.org.uk: national, plus the
+regional forward curve.
 All timestamps are UTC; the API serves half-hour settlement windows with
 ISO-8601 'Z' stamps. Standard library only, so the hourly logger job needs
 no dependency install.
@@ -51,6 +52,12 @@ def fw48h(from_utc: str | None = None) -> list[dict]:
     """
     stamp = from_utc or utc_now_minute()
     return _get(f"/intensity/{stamp}/fw48h")["data"]
+
+
+def regional_fw48h(from_utc: str | None = None) -> list[dict]:
+    """Regional forward 48 h curve: every region per window, with generation mix."""
+    stamp = from_utc or utc_now_minute()
+    return _get(f"/regional/intensity/{stamp}/fw48h")["data"]
 
 
 def current() -> dict:
