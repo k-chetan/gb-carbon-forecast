@@ -70,10 +70,15 @@
       "after": "2027-01-01T02:50Z",
       "before": "2027-01-01T10:16Z",
       "hours": 7.4
+    },
+    {
+      "after": "2027-01-01T11:23Z",
+      "before": "2027-01-01T18:33Z",
+      "hours": 7.2
     }
   ],
-  "last_capture_utc": "2027-01-01T11:23Z",
+  "last_capture_utc": "2027-01-01T18:33Z",
   "last_rows": 96,
   "note": "Gaps are permanent: past vintages cannot be backfilled.",
-  "total_captures": 27
+  "total_captures": 28
 }
